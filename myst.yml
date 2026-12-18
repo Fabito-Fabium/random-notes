@@ -9,7 +9,7 @@ project:
   bibliography:
     - references.bib
   # PDF of the whole book; build with `myst build --pdf`.
-  # List each page here too: level 0 = chapter, level 1 = section.
+  # List each page here too: level 0 = chapter, 1 = section, 2 = subsection.
   # The bibliography is added automatically at the end.
   exports:
     - id: book-pdf
@@ -21,6 +21,8 @@ project:
           level: 0
         - file: chapter1/baire.md
           level: 1
+        - file: chapter1/baire/applications.md
+          level: 2
   # Adds a "Download" button with the PDF to every page of the site
   downloads:
     - id: book-pdf
@@ -37,6 +39,8 @@ project:
       title: Chapter 1
       children:
         - file: chapter1/baire.md
+          children:
+            - file: chapter1/baire/applications.md
     - title: References
       children:
         - file: bibliography.md
