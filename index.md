@@ -1,6 +1,6 @@
 # Random Notes
 
-Welcome! These are lecture notes written in [MyST Markdown](https://mystmd.org).
+Welcome! These are random notes written in [MyST Markdown](https://mystmd.org).
 
 ## Description
 
