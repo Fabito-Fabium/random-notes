@@ -1,6 +1,6 @@
 # Random Notes (MyST)
 
-Lecture notes written in [MyST Markdown](https://mystmd.org) using the book theme.
+Notes written in [MyST Markdown](https://mystmd.org) using the book theme.
 
 ## Setup
 
