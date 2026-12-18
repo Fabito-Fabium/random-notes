@@ -1,7 +1,7 @@
 # MyST configuration — https://mystmd.org/guide/frontmatter
 version: 1
 project:
-  title: Course Notes
+  title: Random Notes
   authors:
     - name: Your Name
   copyright: '2026'

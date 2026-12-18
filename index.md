@@ -1,4 +1,4 @@
-# Course Notes
+# Random Notes
 
 Welcome! These are lecture notes written in [MyST Markdown](https://mystmd.org).
 

@@ -1,4 +1,4 @@
-# Course Notes (MyST)
+# Random Notes (MyST)
 
 Lecture notes written in [MyST Markdown](https://mystmd.org) using the book theme.
 
