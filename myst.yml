@@ -5,7 +5,7 @@ project:
   authors:
     - name: Your Name
   copyright: '2026'
-  # github: your-user/your-repo   # enables the GitHub + "Edit this page" buttons
+  github: Fabito-Fabium/course-notes
   bibliography:
     - references.bib
   # Shared LaTeX macros, usable in every page: $\R$, $\N$, $\norm{x}$
