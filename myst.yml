@@ -48,4 +48,4 @@ site:
   template: book-theme
   options:
     folders: true        # URLs mirror folders: /chapter1/baire
-    logo_text: COURSE 101
+    logo_text: Random Notes
