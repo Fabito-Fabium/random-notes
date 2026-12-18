@@ -1,0 +1,14 @@
+# MyST build output
+_build/
+exports/
+
+# Node / Python
+node_modules/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

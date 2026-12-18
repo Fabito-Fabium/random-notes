@@ -1,0 +1,30 @@
+# MyST configuration — https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  title: Course Notes
+  authors:
+    - name: Your Name
+  copyright: '2026'
+  # github: your-user/your-repo   # enables the GitHub + "Edit this page" buttons
+  bibliography:
+    - references.bib
+  # Shared LaTeX macros, usable in every page: $\R$, $\N$, $\norm{x}$
+  math:
+    '\R': '\mathbb{R}'
+    '\N': '\mathbb{N}'
+    '\Q': '\mathbb{Q}'
+    '\norm': '\left\lVert #1 \right\rVert'
+  toc:
+    - file: index.md
+    - file: chapter1/index.md
+      title: Chapter 1
+      children:
+        - file: chapter1/baire.md
+    - title: References
+      children:
+        - file: bibliography.md
+site:
+  template: book-theme
+  options:
+    folders: true        # URLs mirror folders: /chapter1/baire
+    logo_text: COURSE 101
