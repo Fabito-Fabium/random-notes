@@ -42,25 +42,28 @@ A set is *meagre* if it is a countable union of nowhere dense sets
 
 ## Theorems and proofs
 
-Proofs can go inside a collapsible dropdown, nested in the theorem with
-four backticks on the outer block:
+Write proofs in a `prf:proof` block. With `:class: dropdown` the proof is
+collapsible on the website, and it is printed in full (ending with ∎) in the
+PDF.
 
-````{prf:theorem} Baire Category Theorem
+```{prf:theorem} Baire Category Theorem
 :label: thm-baire
 
 Let $(X, d)$ be a non-empty complete metric space. If
 $X = \bigcup_{n=1}^\infty E_n$ with each $E_n$ closed, then at least one
 $E_n$ has non-empty interior.
+```
 
-```{dropdown} **Proof:**
+```{prf:proof}
+:class: dropdown
+
 Suppose every $E_n$ has empty interior. Build a nested sequence of closed
 balls $\overline{B}(x_n, r_n)$ with $r_n \to 0$ avoiding $E_1, \dots, E_n$.
 The centres form a Cauchy sequence, whose limit lies in no $E_n$, a
 contradiction.
 ```
-````
 
-Or use a `prf:proof` block, which ends with a QED symbol:
+Without the class, the proof is always shown:
 
 ```{prf:corollary} A complete metric space is not meagre
 :label: cor-not-meagre
@@ -80,25 +83,25 @@ nowhere dense in $\R$.
 ```
 
 ```{prf:remark}
-Other kinds available: `lemma`, `proposition`, `conjecture`, `axiom`,
-`criterion`, `algorithm`, `property`, `observation`, `exercise`,
-`solution`.
+Other kinds that also work in the PDF: `lemma`, `proposition`,
+`conjecture`, `axiom`, `observation`.
 ```
 
 ## Exercises
 
-```{exercise}
-:label: ex-irrationals
+Exercises use admonitions, which appear in both the website and the PDF
+(MyST's `exercise`/`solution` directives are left out of the PDF).
 
+:::{admonition} Exercise
 Show that the irrationals are **not** meagre in $\R$.
-```
+:::
 
-```{solution} ex-irrationals
+:::{admonition} Solution
 :class: dropdown
 
 If both $\Q$ and $\R \setminus \Q$ were meagre, so would be $\R$,
 contradicting {prf:ref}`cor-not-meagre`.
-```
+:::
 
 ## Figures
 

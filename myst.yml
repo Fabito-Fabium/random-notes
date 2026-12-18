@@ -8,6 +8,23 @@ project:
   github: Fabito-Fabium/course-notes
   bibliography:
     - references.bib
+  # PDF of the whole book; build with `myst build --pdf`.
+  # List each page here too: level 0 = chapter, level 1 = section.
+  # The bibliography is added automatically at the end.
+  exports:
+    - id: book-pdf
+      format: pdf
+      template: plain_latex_book
+      output: exports/course-notes.pdf
+      articles:
+        - file: chapter1/index.md
+          level: 0
+        - file: chapter1/baire.md
+          level: 1
+  # Adds a "Download" button with the PDF to every page of the site
+  downloads:
+    - id: book-pdf
+      title: Download PDF
   # Shared LaTeX macros, usable in every page: $\R$, $\N$, $\norm{x}$
   math:
     '\R': '\mathbb{R}'

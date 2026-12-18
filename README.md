@@ -42,15 +42,17 @@ Push to GitHub, then set **Settings → Pages → Source: GitHub Actions**.
 Every push to `main` rebuilds the site at `https://<user>.github.io/<repo>/`.
 Uncomment `github:` in `myst.yml` to get the GitHub / "Edit this page" buttons.
 
-## PDF export (optional)
+## PDF
 
-Requires LaTeX (`texlive-xetex latexmk`). Add to `myst.yml` under `project:`:
+Every page of the site has a **Download PDF** button with the whole book.
+The deploy workflow builds it on each push.
 
-```yaml
-  exports:
-    - format: pdf
-      template: plain_latex_book
-      output: exports/book.pdf
-```
-
-then run `myst build --pdf`.
+- When you add a page, list it in **both** `toc` and `exports → articles` in
+  `myst.yml` (level 0 = chapter, level 1 = section).
+- Build locally with `myst build --pdf` (needs LaTeX, `latexmk` and Inkscape);
+  the file goes to `exports/course-notes.pdf`.
+- Only some blocks are printed in the PDF. These work in both:
+  `prf:theorem`/`definition`/`lemma`/`proposition`/`corollary`/`example`/`remark`,
+  `prf:proof` (add `:class: dropdown` to collapse it on the web),
+  admonitions (`note`, `tip`, `admonition`…), equations, figures, citations.
+  These are **left out of the PDF**: `{dropdown}`, `{exercise}`, `{solution}`.
