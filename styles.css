@@ -1,0 +1,93 @@
+/*
+ * Color palette matching the PyLops documentation (Shibuya Sphinx theme,
+ * accent_color = "teal"): a neutral dark slate background with a teal
+ * accent/link color, instead of a custom brand palette.
+ */
+.dark {
+  --myst-color-bg: #111113;
+  --myst-color-bg-secondary: #18191b;
+  --myst-color-surface: #212225;
+  --myst-color-surface-hover: #272a2d;
+  --myst-color-border: #363a3f;
+  --myst-color-border-strong: #43484e;
+  --myst-color-text: #edeef0;
+  --myst-color-text-secondary: #b0b4ba;
+  --myst-color-text-tertiary: #777b84;
+  --myst-color-link: #0eb39e;
+  --myst-color-link-hover: #0bd8b6;
+  --myst-color-active: #12a594;
+  --myst-color-active-bg: #0d2d2a;
+  --myst-color-active-surface: #0d2d2a;
+  --myst-color-focus-ring: #0eb39e;
+  --myst-color-focus-outline: #0eb39e;
+}
+
+/*
+ * The book theme's 3-column layout (global TOC / text / local TOC) stops
+ * growing past its last breakpoint (1536px): the side columns and the text
+ * cap out in rem/ch units, and any extra width (e.g. from zooming out, which
+ * increases the effective viewport width) just becomes dead margin on the
+ * screen edges. Re-declare the same named grid lines for that breakpoint
+ * with vw-based tracks so the columns keep scaling dynamically instead of
+ * freezing at a fixed size.
+ */
+@media (width >= 1536px) {
+  .article-grid,
+  .xl\:article-grid {
+    grid-template-columns:
+      [screen-start] .5rem
+      [screen-inset-start] 1fr
+      [page-start] 3rem
+      [page-inset-start] minmax(4rem, 11vw)
+      [body-outset-start] 3rem
+      [body-start gutter-left-start] 1rem
+      [body-inset-start] minmax(8ch, 7vw)
+      [middle-start] minmax(8ch, 7vw)
+      [gutter-left-end] minmax(8ch, 7vw) minmax(8ch, 7vw)
+      [gutter-right-start] minmax(8ch, 7vw)
+      [middle-end] minmax(8ch, 7vw)
+      [body-inset-end] 1rem
+      [body-end gutter-right-end] 3rem
+      [body-outset-end] minmax(5rem, 13vw)
+      [page-inset-end] 3rem
+      [page-end] 1fr
+      [screen-inset-end] .5rem
+      [screen-end];
+  }
+}
+
+/*
+ * Avoid "orphan" line breaks — a lone trailing period (or other short
+ * punctuation) left by itself on its own line after an inline math
+ * expression, which shows up at certain widths/zoom levels. `text-wrap:
+ * pretty` asks the browser to balance wrapping to avoid this; it is a
+ * progressive enhancement (Chromium-based browsers for now) and is simply
+ * ignored where unsupported.
+ */
+.article p,
+.article li,
+.myst-admonition-body p,
+.myst-admonition-body li {
+  text-wrap: pretty;
+}
+
+/*
+ * KaTeX renders a formula as several small inline spans, so the browser's
+ * line-breaking can split an inline $...$ formula across two lines. Treat
+ * each formula as one atomic unit: it can't break internally, so if it
+ * doesn't fit the remaining space on the current line it moves whole to the
+ * next line instead of splitting in half.
+ */
+.katex {
+  white-space: nowrap;
+}
+
+/* Numbered lists wrapped in a `roman-list` div use lower-roman markers (i, ii, iii, …). */
+.roman-list ol {
+  list-style-type: lower-roman;
+}
+
+/* Numbered lists wrapped in an `alpha-list` div use lower-alpha markers (a, b, c, …). */
+.alpha-list ol {
+  list-style-type: lower-alpha;
+}

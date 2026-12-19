@@ -25,16 +25,28 @@ myst clean          # remove _build
 ```
 myst.yml              # project + site config, table of contents, math macros
 index.md              # landing page
-chapter1/
+measure_integration/
   index.md            # chapter overview
-  baire.md            # example page: theorems, proofs, equations, figures, citations
+  01_sigma_algebras.md                   # σ-álgebras e funções mensuráveis
+  02_reta_estendida.md               # a reta estendida
+  03_medidas.md                      # medidas e suas propriedades
+  04_medida_lebesgue.md              # medida exterior e medida de Lebesgue
+  05_integracao.md                   # integração de funções mensuráveis não-negativas
+  06_funcoes_integraveis.md          # funções integráveis (L¹)
+  07_aplicacoes_convergencia_dominada.md  # aplicações do Teor. da Convergência Dominada
+  08_espacos_lp.md                   # construção dos espaços Lᵖ
 bibliography.md       # renders references.bib
 references.bib
 _static/img/          # images
 .github/workflows/    # GitHub Pages deployment
 ```
 
-To add a page: create the `.md` file and list it under `toc` in `myst.yml`.
+Content pages inside `measure_integration/` are numbered to match reading order
+(the number has no effect on the site itself — only `toc` in `myst.yml` controls
+navigation order — it just keeps the file listing sorted sensibly).
+
+To add a page: create the `.md` file and list it under `toc` (and `exports → articles`
+for the PDF) in `myst.yml`.
 
 ## Deploying
 
@@ -51,8 +63,12 @@ The deploy workflow builds it on each push.
   `myst.yml` (level 0 = chapter, level 1 = section).
 - Build locally with `myst build --pdf` (needs LaTeX, `latexmk` and Inkscape);
   the file goes to `exports/course-notes.pdf`.
-- Only some blocks are printed in the PDF. These work in both:
-  `prf:theorem`/`definition`/`lemma`/`proposition`/`corollary`/`example`/`remark`,
-  `prf:proof` (add `:class: dropdown` to collapse it on the web),
-  admonitions (`note`, `tip`, `admonition`…), equations, figures, citations.
-  These are **left out of the PDF**: `{dropdown}`, `{exercise}`, `{solution}`.
+- Theorem-like results use generic `{admonition}` blocks (not `{prf:*}` — the
+  book theme always renders `{prf:*}` kind labels in English, with no way to
+  translate them), numbered by hand in the title (e.g. `Proposição 3`). Nest a
+  proof inside its result by wrapping the outer block with one more colon
+  (`::::` outside, `:::` inside) and adding `:class: dropdown` on the inner
+  `{admonition} Demonstração` block to make it collapsible on the web; it is
+  still printed in full in the PDF.
+- Admonitions, equations, figures and citations all work in both the web and
+  the PDF. These are **left out of the PDF**: `{dropdown}`, `{exercise}`, `{solution}`.

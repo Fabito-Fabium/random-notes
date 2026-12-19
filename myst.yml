@@ -2,8 +2,6 @@
 version: 1
 project:
   title: Random Notes
-  authors:
-    - name: Fabio Zhao Yuan Wang
   copyright: '2026'
   github: Fabito-Fabium/random-notes
   bibliography:
@@ -17,35 +15,118 @@ project:
       template: plain_latex_book
       output: exports/course-notes.pdf
       articles:
-        - file: chapter1/index.md
+        - file: measure_integration/index.md
           level: 0
-        - file: chapter1/baire.md
+        - file: measure_integration/01_sigma_algebras.md
           level: 1
-        - file: chapter1/baire/applications.md
-          level: 2
+        - file: measure_integration/02_reta_estendida.md
+          level: 1
+        - file: measure_integration/03_medidas.md
+          level: 1
+        - file: measure_integration/04_medida_lebesgue.md
+          level: 1
+        - file: measure_integration/05_integracao.md
+          level: 1
+        - file: measure_integration/06_funcoes_integraveis.md
+          level: 1
+        - file: measure_integration/07_aplicacoes_convergencia_dominada.md
+          level: 1
+        - file: measure_integration/08_espacos_lp.md
+          level: 1
   # Adds a "Download" button with the PDF to every page of the site
   downloads:
     - id: book-pdf
-      title: Download PDF
+      title: Baixar PDF
   # Shared LaTeX macros, usable in every page: $\R$, $\N$, $\norm{x}$
   math:
     '\R': '\mathbb{R}'
     '\N': '\mathbb{N}'
     '\Q': '\mathbb{Q}'
     '\norm': '\left\lVert #1 \right\rVert'
+    # Macros portados das notas de aula de Medida e Integração (macros.tex)
+    '\mcal': '\mathcal'
+    '\mbb': '\mathbb'
+    '\bR': '\mathbb{R}'
+    '\bN': '\mathbb{N}'
+    '\bC': '\mathbb{C}'
+    '\xbR': '\overline{\mathbb{R}}'
+    '\sigmaalg': '\sigma\text{-álgebra}'
+    '\parth': '\left(#1\right)'
+    '\cparth': '\left[#1\right]'
+    '\mparth': '\left|#1\right|'
+    '\set': '\left\{#1\right\}'
+    '\seqn': '\left(#1_#2\right)_{#2 \in #3}'
+    '\mycap': '\bigcap\limits_{#1 \in #2}'
+    '\mycup': '\bigcup\limits_{#1 \in #2}'
+    '\pset': '\mathcal{P}\left(#1\right)'
+    '\sigg': '\sigma\left(#1\right)'
+    '\siggmc': '\sigma\left(\mathcal{#1}\right)'
+    '\borel': '\mathcal{B}(#1)'
+    '\borelR': '\mathcal{B}(\mathbb{R})'
+    '\myiff': '\Leftrightarrow'
+    '\myimplies': '\Rightarrow'
+    '\fplus': '#1^+'
+    '\fminus': '#1^-'
+    '\extmu': 'm^*\left(#1\right)'
+    '\lebesgueM': '(\mathbb{R}, \mathcal{M}, m)'
+    '\st': '\text{ ; }'
+    '\coloneq': '\coloneqq'
+  # Traduz os rótulos dos blocos de teorema/prova para português
+  numbering:
+    'proof:theorem':
+      template: 'Teorema %s'
+    'proof:proposition':
+      template: 'Proposição %s'
+    'proof:lemma':
+      template: 'Lema %s'
+    'proof:corollary':
+      template: 'Corolário %s'
+    'proof:definition':
+      template: 'Definição %s'
+    'proof:example':
+      template: 'Exemplo %s'
+    'proof:remark':
+      template: 'Observação %s'
+    'proof:axiom':
+      template: 'Axioma %s'
+    'proof:conjecture':
+      template: 'Conjectura %s'
+    'proof:criterion':
+      template: 'Critério %s'
+    'proof:assumption':
+      template: 'Hipótese %s'
+    'proof:property':
+      template: 'Propriedade %s'
+    'proof:proof':
+      template: 'Demonstração'
   toc:
     - file: index.md
-    - file: chapter1/index.md
-      title: Chapter 1
+    - file: measure_integration/index.md
+      title: Medida e Integração
       children:
-        - file: chapter1/baire.md
+        - title: σ-álgebras, Funções Mensuráveis e a Reta Estendida
           children:
-            - file: chapter1/baire/applications.md
-    - title: References
+            - file: measure_integration/01_sigma_algebras.md
+            - file: measure_integration/02_reta_estendida.md
+        - title: Medidas e a Medida de Lebesgue
+          children:
+            - file: measure_integration/03_medidas.md
+            - file: measure_integration/04_medida_lebesgue.md
+        - title: Integração em Espaços de Medida
+          children:
+            - file: measure_integration/05_integracao.md
+            - file: measure_integration/06_funcoes_integraveis.md
+            - file: measure_integration/07_aplicacoes_convergencia_dominada.md
+        - title: Espaços Lᵖ
+          children:
+            - file: measure_integration/08_espacos_lp.md
+    - title: Referências
       children:
         - file: bibliography.md
 site:
   template: book-theme
   options:
-    folders: true        # URLs mirror folders: /chapter1/baire
+    folders: true        # URLs mirror folders: /measure_integration/baire
     logo_text: Random Notes
+    style: styles.css
+    default_color_scheme: dark

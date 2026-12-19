@@ -1,16 +1,18 @@
+---
+authors:
+  - name: Fabio Zhao Yuan Wang
+---
+
 # Random Notes
 
-Welcome! These are random notes written in [MyST Markdown](https://mystmd.org).
+Bem-vindo! Estas são notas aleatórias escritas em [MyST Markdown](https://mystmd.org).
 
-## Description
+## Descrição
 
-A short description of the course goes here.
+A ideia é utilizar esta página como consulta rápida de conceitos que aprendi ao longo do tempo.
 
-## Contents
+## Conteúdo
 
-- **Chapter 1** — an example chapter showing theorems, definitions, proofs,
-  figures, equations and citations.
-
-## Course Text
-
-- Add your main reference here, e.g. {cite:t}`hillen2023`.
+- **[Medida e Integração](measure_integration/index.md)** — σ-álgebras, funções mensuráveis,
+  a reta estendida, medidas, a medida de Lebesgue, integração em espaços de medida e
+  os espaços $L^p$.
