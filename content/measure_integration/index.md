@@ -1,6 +1,7 @@
 # Medida e Integração
 
 :::{warning} Aviso
+:icon: false
 Estas notas foram geradas a partir do material do curso
 [MATE7028 – Medida e Integração](https://sites.google.com/view/wagnerdemoraes/ensino/mate7028-medida-e-integra%C3%A7%C3%A3o?authuser=0).
 :::

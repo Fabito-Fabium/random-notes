@@ -20,6 +20,29 @@
   --myst-color-active-surface: #0d2d2a;
   --myst-color-focus-ring: #0eb39e;
   --myst-color-focus-outline: #0eb39e;
+
+  /*
+   * The book-theme only ever applies FOUR admonition color buckets in its
+   * actual CSS classes: info (note/important both map here!), tip (hint too),
+   * warning (attention/caution too), and danger (error too) — a `theorem` or
+   * `proof` custom property, however named, is never referenced by any
+   * generated class and is a no-op. So to make Definição / Proposição-Lema-
+   * Teorema / Corolário look different, each kind is pinned to a *different*
+   * bucket in content/*.md (`:class: note|warning|tip`) and the buckets
+   * themselves are recolored here into one cool, muted family: teal
+   * (note/Definição), cyan-blue (warning, repurposed for Proposição-Lema-
+   * Teorema — there are no genuine caution/warning admonitions in this site),
+   * and green (tip/Corolário).
+   */
+  --myst-color-info: #0eb39e;
+  --myst-color-info-bg: #15302c;
+  --myst-color-info-text: #5eead4;
+  --myst-color-warning: #0ea5c4;
+  --myst-color-warning-bg: #112a30;
+  --myst-color-warning-text: #67e8f9;
+  --myst-color-tip: #22c55e;
+  --myst-color-tip-bg: #112b1c;
+  --myst-color-tip-text: #6ee7a0;
 }
 
 /*
@@ -90,4 +113,29 @@
 /* Numbered lists wrapped in an `alpha-list` div use lower-alpha markers (a, b, c, …). */
 .alpha-list ol {
   list-style-type: lower-alpha;
+}
+
+/*
+ * `:icon: false` removes the decorative kind icon on admonitions, but the
+ * dropdown toggle chevron (`:class: dropdown`, e.g. on "Demonstração" blocks)
+ * is rendered separately and ignores that option. Hide it too.
+ */
+.myst-admonition-header-icon {
+  display: none;
+}
+
+/*
+ * Dropdown admonitions (`:class: dropdown`, i.e. "Demonstração" blocks) don't
+ * match any of the theme's four color buckets, so they fall back to the same
+ * "info" (teal) styling as Definição. They render as a <details> element
+ * (regular admonitions render as <aside>), which lets us re-color just this
+ * one kind — independently of the info/warning/tip buckets above — into a
+ * cooler, more clearly "blue" tone.
+ */
+.dark details.myst-admonition {
+  border-color: #2f6fed;
+}
+.dark details.myst-admonition > summary {
+  background-color: #10203f;
+  color: #93c5fd;
 }

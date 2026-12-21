@@ -4,6 +4,8 @@ project:
   title: Random Notes
   copyright: '2026'
   github: Fabito-Fabium/random-notes
+  plugins:
+    - plugins/proofs.mjs
   bibliography:
     - references.bib
   # PDF of the whole book; build with `myst build --pdf`.
@@ -15,28 +17,113 @@ project:
       template: plain_latex_book
       output: exports/course-notes.pdf
       articles:
-        - file: measure_integration/index.md
+        - file: content/measure_integration/index.md
           level: 0
-        - file: measure_integration/01_sigma_algebras.md
+        - file: content/measure_integration/overview_grupo1.md
           level: 1
-        - file: measure_integration/02_reta_estendida.md
+        - file: content/measure_integration/01_sigma_algebras.md
+          level: 2
+        - file: content/measure_integration/02_reta_estendida.md
+          level: 2
+        - file: content/measure_integration/overview_grupo2.md
           level: 1
-        - file: measure_integration/03_medidas.md
+        - file: content/measure_integration/03_medidas.md
+          level: 2
+        - file: content/measure_integration/04_medida_lebesgue.md
+          level: 2
+        - file: content/measure_integration/overview_grupo3.md
           level: 1
-        - file: measure_integration/04_medida_lebesgue.md
+        - file: content/measure_integration/05_integracao.md
+          level: 2
+        - file: content/measure_integration/06_funcoes_integraveis.md
+          level: 2
+        - file: content/measure_integration/07_aplicacoes_convergencia_dominada.md
+          level: 2
+        - file: content/measure_integration/overview_grupo4.md
           level: 1
-        - file: measure_integration/05_integracao.md
-          level: 1
-        - file: measure_integration/06_funcoes_integraveis.md
-          level: 1
-        - file: measure_integration/07_aplicacoes_convergencia_dominada.md
-          level: 1
-        - file: measure_integration/08_espacos_lp.md
-          level: 1
+        - file: content/measure_integration/08_espacos_lp.md
+          level: 2
+    # PDFs individuais por página (sem capa/sumário de livro) — usam o template
+    # "plain_latex" (só um bloco de título compacto, sem capa nem \tableofcontents).
+    # Combinar 2+ de nossos arquivos reais num único export de PDF está disparando
+    # um bug de explosão de páginas no exportador LaTeX do MyST, então cada página
+    # vira seu próprio PDF em vez de um PDF por seção.
+    - id: page-overview-grupo1-pdf
+      format: pdf
+      template: plain_latex
+      output: exports/pages/overview-grupo1.pdf
+      articles:
+        - file: content/measure_integration/overview_grupo1.md
+    - id: page-sigma-algebras-pdf
+      format: pdf
+      template: plain_latex
+      output: exports/pages/01-sigma-algebras.pdf
+      articles:
+        - file: content/measure_integration/01_sigma_algebras.md
+    - id: page-reta-estendida-pdf
+      format: pdf
+      template: plain_latex
+      output: exports/pages/02-reta-estendida.pdf
+      articles:
+        - file: content/measure_integration/02_reta_estendida.md
+    - id: page-overview-grupo2-pdf
+      format: pdf
+      template: plain_latex
+      output: exports/pages/overview-grupo2.pdf
+      articles:
+        - file: content/measure_integration/overview_grupo2.md
+    - id: page-medidas-pdf
+      format: pdf
+      template: plain_latex
+      output: exports/pages/03-medidas.pdf
+      articles:
+        - file: content/measure_integration/03_medidas.md
+    - id: page-medida-lebesgue-pdf
+      format: pdf
+      template: plain_latex
+      output: exports/pages/04-medida-lebesgue.pdf
+      articles:
+        - file: content/measure_integration/04_medida_lebesgue.md
+    - id: page-overview-grupo3-pdf
+      format: pdf
+      template: plain_latex
+      output: exports/pages/overview-grupo3.pdf
+      articles:
+        - file: content/measure_integration/overview_grupo3.md
+    - id: page-integracao-pdf
+      format: pdf
+      template: plain_latex
+      output: exports/pages/05-integracao.pdf
+      articles:
+        - file: content/measure_integration/05_integracao.md
+    - id: page-funcoes-integraveis-pdf
+      format: pdf
+      template: plain_latex
+      output: exports/pages/06-funcoes-integraveis.pdf
+      articles:
+        - file: content/measure_integration/06_funcoes_integraveis.md
+    - id: page-aplicacoes-convergencia-dominada-pdf
+      format: pdf
+      template: plain_latex
+      output: exports/pages/07-aplicacoes-convergencia-dominada.pdf
+      articles:
+        - file: content/measure_integration/07_aplicacoes_convergencia_dominada.md
+    - id: page-overview-grupo4-pdf
+      format: pdf
+      template: plain_latex
+      output: exports/pages/overview-grupo4.pdf
+      articles:
+        - file: content/measure_integration/overview_grupo4.md
+    - id: page-espacos-lp-pdf
+      format: pdf
+      template: plain_latex
+      output: exports/pages/08-espacos-lp.pdf
+      articles:
+        - file: content/measure_integration/08_espacos_lp.md
   # Adds a "Download" button with the PDF to every page of the site
   downloads:
     - id: book-pdf
-      title: Baixar PDF
+      title: Baixar PDF (livro completo)
   # Shared LaTeX macros, usable in every page: $\R$, $\N$, $\norm{x}$
   math:
     '\R': '\mathbb{R}'
@@ -55,7 +142,6 @@ project:
     '\cparth': '\left[#1\right]'
     '\mparth': '\left|#1\right|'
     '\set': '\left\{#1\right\}'
-    '\seqn': '\left(#1_#2\right)_{#2 \in #3}'
     '\mycap': '\bigcap\limits_{#1 \in #2}'
     '\mycup': '\bigcup\limits_{#1 \in #2}'
     '\pset': '\mathcal{P}\left(#1\right)'
@@ -70,7 +156,7 @@ project:
     '\extmu': 'm^*\left(#1\right)'
     '\lebesgueM': '(\mathbb{R}, \mathcal{M}, m)'
     '\st': '\text{ ; }'
-    '\coloneq': '\coloneqq'
+    '\coloneq': ':='
   # Traduz os rótulos dos blocos de teorema/prova para português
   numbering:
     'proof:theorem':
@@ -101,32 +187,36 @@ project:
       template: 'Demonstração'
   toc:
     - file: index.md
-    - file: measure_integration/index.md
+    - file: content/measure_integration/index.md
       title: Medida e Integração
       children:
-        - title: σ-álgebras, Funções Mensuráveis e a Reta Estendida
+        - file: content/measure_integration/overview_grupo1.md
+          title: σ-álgebras, Funções Mensuráveis e a Reta Estendida
           children:
-            - file: measure_integration/01_sigma_algebras.md
-            - file: measure_integration/02_reta_estendida.md
-        - title: Medidas e a Medida de Lebesgue
+            - file: content/measure_integration/01_sigma_algebras.md
+            - file: content/measure_integration/02_reta_estendida.md
+        - file: content/measure_integration/overview_grupo2.md
+          title: Medidas e a Medida de Lebesgue
           children:
-            - file: measure_integration/03_medidas.md
-            - file: measure_integration/04_medida_lebesgue.md
-        - title: Integração em Espaços de Medida
+            - file: content/measure_integration/03_medidas.md
+            - file: content/measure_integration/04_medida_lebesgue.md
+        - file: content/measure_integration/overview_grupo3.md
+          title: Integração em Espaços de Medida
           children:
-            - file: measure_integration/05_integracao.md
-            - file: measure_integration/06_funcoes_integraveis.md
-            - file: measure_integration/07_aplicacoes_convergencia_dominada.md
-        - title: Espaços Lᵖ
+            - file: content/measure_integration/05_integracao.md
+            - file: content/measure_integration/06_funcoes_integraveis.md
+            - file: content/measure_integration/07_aplicacoes_convergencia_dominada.md
+        - file: content/measure_integration/overview_grupo4.md
+          title: Espaços Lᵖ
           children:
-            - file: measure_integration/08_espacos_lp.md
+            - file: content/measure_integration/08_espacos_lp.md
     - title: Referências
       children:
         - file: bibliography.md
 site:
   template: book-theme
   options:
-    folders: true        # URLs mirror folders: /measure_integration/baire
+    folders: true        # URLs mirror folders: /content/measure-integration/...
     logo_text: Random Notes
     style: styles.css
     default_color_scheme: dark

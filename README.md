@@ -25,16 +25,18 @@ myst clean          # remove _build
 ```
 myst.yml              # project + site config, table of contents, math macros
 index.md              # landing page
-measure_integration/
-  index.md            # chapter overview
-  01_sigma_algebras.md                   # σ-álgebras e funções mensuráveis
-  02_reta_estendida.md               # a reta estendida
-  03_medidas.md                      # medidas e suas propriedades
-  04_medida_lebesgue.md              # medida exterior e medida de Lebesgue
-  05_integracao.md                   # integração de funções mensuráveis não-negativas
-  06_funcoes_integraveis.md          # funções integráveis (L¹)
-  07_aplicacoes_convergencia_dominada.md  # aplicações do Teor. da Convergência Dominada
-  08_espacos_lp.md                   # construção dos espaços Lᵖ
+content/
+  measure_integration/
+    index.md          # chapter overview
+    overview_grupo1.md ... overview_grupo4.md  # per-section overview pages
+    01_sigma_algebras.md                   # σ-álgebras e funções mensuráveis
+    02_reta_estendida.md               # a reta estendida
+    03_medidas.md                      # medidas e suas propriedades
+    04_medida_lebesgue.md              # medida exterior e medida de Lebesgue
+    05_integracao.md                   # integração de funções mensuráveis não-negativas
+    06_funcoes_integraveis.md          # funções integráveis (L¹)
+    07_aplicacoes_convergencia_dominada.md  # aplicações do Teor. da Convergência Dominada
+    08_espacos_lp.md                   # construção dos espaços Lᵖ
 bibliography.md       # renders references.bib
 references.bib
 _static/img/          # images
@@ -56,13 +58,24 @@ Uncomment `github:` in `myst.yml` to get the GitHub / "Edit this page" buttons.
 
 ## PDF
 
-Every page of the site has a **Download PDF** button with the whole book.
-The deploy workflow builds it on each push.
+Each content page has its own **Baixar PDF desta página** button (no cover,
+no table of contents — just that page's content, via the `plain_latex`
+template). There is also one whole-book PDF (`plain_latex_book`, with a
+cover and table of contents) linked from the root/chapter pages.
 
-- When you add a page, list it in **both** `toc` and `exports → articles` in
-  `myst.yml` (level 0 = chapter, level 1 = section).
-- Build locally with `myst build --pdf` (needs LaTeX, `latexmk` and Inkscape);
-  the file goes to `exports/course-notes.pdf`.
+- **Known issue:** combining 2+ of this project's real `.md` files into a
+  single PDF export currently makes MyST's LaTeX exporter blow up to
+  thousands of near-empty pages (confirmed independent of template and of
+  article count — 3 trivial dummy files export fine, but any 2+ real files
+  from this repo don't). Until that's root-caused, every PDF export here is
+  single-article (one file in, one page-PDF out); the whole-book PDF still
+  hits this bug and is left broken as a known limitation.
+- When you add a page, list it under `toc` **and** add its own single-file PDF
+  export under `exports` in `myst.yml` (plus a page-level `downloads:` entry
+  in that file's frontmatter pointing at the new export's `id`).
+- Build locally with `myst build --pdf --all` (needs LaTeX, `latexmk` and
+  Inkscape); per-page files go to `exports/pages/*.pdf`, the whole-book file
+  to `exports/course-notes.pdf`.
 - Theorem-like results use generic `{admonition}` blocks (not `{prf:*}` — the
   book theme always renders `{prf:*}` kind labels in English, with no way to
   translate them), numbered by hand in the title (e.g. `Proposição 3`). Nest a

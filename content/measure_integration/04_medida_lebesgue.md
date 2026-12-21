@@ -1,6 +1,9 @@
 ---
 title: A Medida de Lebesgue em ℝ
 short_title: Medida de Lebesgue
+downloads:
+  - id: page-medida-lebesgue-pdf
+    title: Baixar PDF desta página
 ---
 
 Nosso objetivo será construir uma medida $m$ em $\bR$ que satisfaz as seguintes propriedades:
@@ -19,9 +22,8 @@ Infelizmente tal medida não existe ao considerar $\pset{\bR}$ como domínio. Pr
 
 Para um intervalo $I$ de $\bR$, definimos seu comprimento $l(I) = b-a$, se $I = (a,b), (a,b], [a,b), [a,b]$, e $l(I) = +\infty$ se $I$ não for limitado.
 
-:::{admonition} Definição 1 — Medida exterior
+:::{definicao} 2.6 (Medida exterior)
 :label: def-outer-measure
-:class: note
 
 Para um conjunto $A \in \pset{\bR}$, definimos sua medida exterior como
 
@@ -46,14 +48,12 @@ I_k := \left(c_k - \frac{\epsilon}{2^{k+1}}, c_k + \frac{\epsilon}{2^{k+1}}\righ
 
 Assim, $C \subseteq \bigcup_{k \in \bN} I_k$ e $\sum_{k \in \bN} l(I_k) = \sum_{k \in \bN} \frac{\epsilon}{2^k} = \epsilon \implies m^*(C) \le \epsilon$. Como vale para todo $\epsilon > 0$, obtemos $m^*(C) = 0$.
 
-::::{admonition} Proposição 1
+::::{proposicao} 2.4
 :label: prop-outer-measure-interval
-:class: important
 
 Para todo intervalo $I$ de $\bR$, $\extmu{I} = l(I)$.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Comecemos com o caso $I = [a,b]$. Dado $\epsilon > 0$, temos que $[a,b] \subset (a-\epsilon, b+\epsilon)$. Assim, $m^*([a,b]) \le b-a+2\epsilon$. Como vale para todo $\epsilon > 0$, temos que $m^*([a,b]) \le b-a$.
 
@@ -73,7 +73,7 @@ Se $b_1 \le b$, então $b_1 \in [a,b]$ e, portanto, existe um intervalo na cole�
 
 Se $b_2 \le b$, podemos continuar esse processo até encontrar $b_N > b$. Uma vez que temos um número finito de intervalos $\{I_k\}_{k=1}^n$, o processo termina.
 
-Assim, obtemos uma subcoleção $\{(a_j, b_j)\}_{j=1}^N$ de $\{I_k\}$ tal que $a_1 < a$, $a_j < b_{j-1} < b_j$ para $j=2, \dots, N$ e $b_N > b$.
+Assim, obtemos uma subcoleção $\bigl\{(a_j, b_j)\bigr\}_{j=1}^N$ de $\{I_k\}$ tal que $a_1 < a$, $a_j < b_{j-1} < b_j$ para $j=2, \dots, N$ e $b_N > b$.
 Portanto,
 
 ```{math}
@@ -105,23 +105,20 @@ Por fim, se $I$ é ilimitado, para cada $n \in \bN$, existe um intervalo $J \sub
 :::
 ::::
 
-::::{admonition} Proposição 2
+::::{proposicao} 2.5
 :label: prop-outer-measure-translation
-:class: important
 
 A medida exterior $m^*$ é invariante por translações, isto é, $m^*(A+y) = m^*(A)$, em que $A+y = \{a+y \; ; \; a \in A\}$.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Note que $\{I_k\}_{k \in \bN}$ é uma cobertura por intervalos de $A$ se, e somente se, $\{I_k+y\}_{k \in \bN}$ é uma cobertura para $A+y$.
 Além disso, $l(I_k) = l(I_k+y)$. Portanto $\sum_{k \in \bN} l(I_k) = \sum_{k \in \bN} l(I_k+y)$. Logo, $m^*(A) = m^*(A+y)$.
 :::
 ::::
 
-::::{admonition} Proposição 3
+::::{proposicao} 2.6
 :label: prop-outer-measure-subadditive
-:class: important
 
 A medida exterior é enumeravelmente subaditiva, isto é, se $\{E_k\}_{k \in \bN}$ é qualquer coleção enumerável de conjuntos, então
 
@@ -131,8 +128,7 @@ A medida exterior é enumeravelmente subaditiva, isto é, se $\{E_k\}_{k \in \bN
 m^*\left(\bigcup_{k \in \bN} E_k\right) \le \sum_{k \in \bN} m^*(E_k).
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Se algum $E_k$ satisfizer $m^*(E_k) = +\infty$, então a desigualdade segue trivialmente. Suponhamos então que $m^*(E_k) < +\infty$, para todo $k \in \bN$.
 
@@ -168,9 +164,8 @@ m^*\left(\bigcup_{k=1}^n E_k\right) = m^*\left(\bigcup_{k \in \bN} E_k\right) \l
 
 Embora $m^*$ possua todas essas boas propriedades, ela falha em ser aditiva! Veremos a seguir que existem conjuntos disjuntos $A$ e $B$ tais que $m^*(A \cup B) < m^*(A) + m^*(B)$. Assim, precisaremos restringir o domínio de $m^*$ para conseguirmos a propriedade da aditividade enumerável.
 
-:::{admonition} Definição 2 — Mensurabilidade de Lebesgue (condição de Carathéodory)
+:::{definicao} 2.7 (Mensurabilidade de Lebesgue (condição de Carathéodory))
 :label: def-caratheodory
-:class: note
 
 Dizemos que $E \in \pset{\bR}$ é (Lebesgue) mensurável se
 
@@ -209,14 +204,12 @@ m^*(A) \ge m^*(A \cap E) + m^*(A \cap E^c), \quad \forall A \in \pset{\bR}.
 
 Como a desigualdade é satisfeita para $m^*(A) = +\infty$, basta se restringir para conjuntos com $m^*(A) < +\infty$.
 
-::::{admonition} Proposição 4
+::::{proposicao} 2.7
 :label: prop-4-empty-whole-measurable
-:class: important
 
 Temos que $\emptyset$ e $\bR$ são mensuráveis e se $E$ é mensurável, então $E^c$ é mensurável.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 ```{math}
 :enumerated: false
@@ -240,14 +233,12 @@ m^*(A \cap E^c) + m^*(A \cap (E^c)^c) = m^*(A \cap E^c) + m^*(A \cap E) = m^*(A)
 :::
 ::::
 
-::::{admonition} Proposição 5
+::::{proposicao} 2.8
 :label: prop-5-null-measurable
-:class: important
 
 Se $m^*(E) = 0$, então $E$ é mensurável.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Seja $A \in \pset{\bR}$. Como $A \cap E \subseteq E$, então $m^*(A \cap E) \le m^*(E) = 0 \implies m^*(A \cap E) = 0$.
 Além disso, $A \cap E^c \subseteq A \implies m^*(A \cap E^c) \le m^*(A)$.
@@ -263,14 +254,12 @@ Portanto $E$ é mensurável.
 :::
 ::::
 
-::::{admonition} Proposição 6
+::::{proposicao} 2.9
 :label: prop-6-finite-union-measurable
-:class: important
 
 A união finita de conjuntos mensuráveis é mensurável.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Inicialmente, provaremos que se $E_1, E_2$ são mensuráveis, então $E_1 \cup E_2$ é mensurável. Seja $A \in \pset{\bR}$. Então
 
@@ -292,51 +281,47 @@ Portanto $E_1 \cup E_2$ é mensurável. O caso geral segue por indução no núm
 :::
 ::::
 
-::::{admonition} Proposição 7
+::::{proposicao} 2.10
 :label: prop-7-finite-disjoint-additive
-:class: important
 
 Seja $A \in \pset{\bR}$ e $\{E_k\}_{k=1}^n$ uma coleção finita de conjuntos disjuntos mensuráveis. Então
 
 ```{math}
 :enumerated: false
 
-m^*\left(A \cap \left(\bigcup_{k=1}^n E_k\right)\right) = \sum_{k=1}^n m^*(A \cap E_k).
+m^*\Bigl(A \cap \bigl(\bigcup_{k=1}^n E_k\bigr)\Bigr) = \sum_{k=1}^n m^*(A \cap E_k).
 ```
 
 Em particular, $m^*\left(\bigcup_{k=1}^n E_k\right) = \sum_{k=1}^n m^*(E_k)$.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Provaremos por indução em $n$. O caso $n=1$ é trivial. Suponhamos a validade para $n-1$ e considere $\{E_k\}_{k=1}^n$ conjuntos disjuntos mensuráveis.
-Como eles são disjuntos, $A \cap \left(\bigcup_{k=1}^n E_k\right) \cap E_n = A \cap E_n$ e $A \cap \left(\bigcup_{k=1}^n E_k\right) \cap E_n^c = A \cap \left(\bigcup_{k=1}^{n-1} E_k\right)$.
+Como eles são disjuntos, $A \cap \bigl(\bigcup_{k=1}^n E_k\bigr) \cap E_n = A \cap E_n$ e $A \cap \bigl(\bigcup_{k=1}^n E_k\bigr) \cap E_n^c = A \cap \bigl(\bigcup_{k=1}^{n-1} E_k\bigr)$.
 Assim, como $E_n$ é mensurável, obtemos
 
 ```{math}
 :enumerated: false
 
-m^*\left(A \cap \left(\bigcup_{k=1}^n E_k\right)\right) = m^*\left(A \cap \left(\bigcup_{k=1}^n E_k\right) \cap E_n\right) + m^*\left(A \cap \left(\bigcup_{k=1}^n E_k\right) \cap E_n^c\right)
+m^*\Bigl(A \cap \bigl(\bigcup_{k=1}^n E_k\bigr)\Bigr) = m^*\Bigl(A \cap \bigl(\bigcup_{k=1}^n E_k\bigr) \cap E_n\Bigr) + m^*\Bigl(A \cap \bigl(\bigcup_{k=1}^n E_k\bigr) \cap E_n^c\Bigr)
 ```
 
 ```{math}
 :enumerated: false
 
-= m^*(A \cap E_n) + m^*\left(A \cap \left(\bigcup_{k=1}^{n-1} E_k\right)\right) = m^*(A \cap E_n) + \sum_{k=1}^{n-1} m^*(A \cap E_k) = \sum_{k=1}^n m^*(A \cap E_k).
+= m^*(A \cap E_n) + m^*\Bigl(A \cap \bigl(\bigcup_{k=1}^{n-1} E_k\bigr)\Bigr) = m^*(A \cap E_n) + \sum_{k=1}^{n-1} m^*(A \cap E_k) = \sum_{k=1}^n m^*(A \cap E_k).
 ```
 
 A última igualdade segue pela hipótese de indução.
 :::
 ::::
 
-::::{admonition} Proposição 8
+::::{proposicao} 2.11
 :label: prop-8-countable-union-measurable
-:class: important
 
 A união enumerável de conjuntos mensuráveis é mensurável.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Seja $\{B_k\}_{k \in \bN}$ uma coleção enumerável de conjuntos mensuráveis. Pela mesma construção do Lema 1 (sobre disjuntificação de sequências), existe uma coleção enumerável disjunta $\{E_k\}_{k \in \bN}$ mensurável tal que $E_k \subseteq B_k, \forall k \in \bN$ e $\bigcup_{k \in \bN} B_k = \bigcup_{k \in \bN} E_k = E$.
 
@@ -349,7 +334,7 @@ Assim, para $A \in \pset{\bR}$,
 m^*(A) = m^*(A \cap F_n) + m^*(A \cap F_n^c) \ge m^*(A \cap F_n) + m^*(A \cap E^c).
 ```
 
-Pela Proposição 7, $m^*(A \cap F_n) = \sum_{k=1}^n m^*(A \cap E_k)$. Assim,
+Pela Proposição 2.10, $m^*(A \cap F_n) = \sum_{k=1}^n m^*(A \cap E_k)$. Assim,
 
 ```{math}
 :enumerated: false
@@ -372,14 +357,12 @@ Portanto $E$ é mensurável.
 
 **Conclusão:** A coleção $\mcal{M} = \{E \in \pset{\bR} \; ; \; E \text{ é Lebesgue mensurável}\}$ é uma $\sigma$-álgebra.
 
-::::{admonition} Proposição 9
+::::{proposicao} 2.12
 :label: prop-9-intervals-measurable
-:class: important
 
 Todo intervalo é mensurável.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Como $\mcal{M}$ é uma $\sigma$-álgebra, basta provar que $(a, +\infty) \in \mcal{M}$, para todo $a \in \bR$.
 
@@ -423,14 +406,12 @@ m^*(A \cap (-\infty, a)) + m^*(A \cap (a, +\infty)) \le m^*(A) \implies (a, +\in
 De fato, como $\borelR = \sigg{\{(a, +\infty) \; ; \; a \in \bR\}} \implies \borelR \subseteq \mcal{M}$.
 Portanto todo conjunto aberto, fechado, $G_\delta$, e $F_\sigma$ são mensuráveis!
 
-::::{admonition} Proposição 10
+::::{proposicao} 2.13
 :label: prop-10-translation-measurable
-:class: important
 
 A translação de conjuntos mensuráveis é mensurável.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Seja $E$ um conjunto mensurável e $y \in \bR$. Assim, para $A \in \pset{\bR}$, temos
 
@@ -450,21 +431,18 @@ m^*(A) = m^*(A - y) = m^*([A - y] \cap E) + m^*([A - y] \cap E^c)
 
 ## Medida de Lebesgue
 
-:::{admonition} Definição 3 — Medida de Lebesgue
+:::{definicao} 2.8 (Medida de Lebesgue)
 :label: def-lebesgue-measure
-:class: note
 
 A restrição da medida exterior para os conjuntos mensuráveis é chamada de medida de Lebesgue, $m: \mcal{M} \rightarrow \xbR$, $m(E) := m^*(E)$.
 :::
 
-::::{admonition} Proposição 11
+::::{proposicao} 2.14
 :label: prop-11-lebesgue-countably-additive
-:class: important
 
 A medida de Lebesgue é enumeravelmente aditiva, isto é, se $\{E_k\}_{k \in \bN}$ é uma sequência de conjuntos mensuráveis disjuntos, então $m\left(\bigcup_{k \in \bN} E_k\right) = \sum_{k \in \bN} m(E_k)$.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Da subaditividade enumerável da medida exterior, temos que
 
@@ -474,7 +452,7 @@ Da subaditividade enumerável da medida exterior, temos que
 m\left(\bigcup_{k \in \bN} E_k\right) = m^*\left(\bigcup_{k \in \bN} E_k\right) \le \sum_{k \in \bN} m^*(E_k) = \sum_{k \in \bN} m(E_k).
 ```
 
-Por outro lado, para cada $n \in \bN$ fixado temos que $\bigcup_{k=1}^n E_k \subseteq \bigcup_{k \in \bN} E_k$. Como $\{E_k\}_{k=1}^n$ é uma família finita disjunta, pela Proposição 7 temos que
+Por outro lado, para cada $n \in \bN$ fixado temos que $\bigcup_{k=1}^n E_k \subseteq \bigcup_{k \in \bN} E_k$. Como $\{E_k\}_{k=1}^n$ é uma família finita disjunta, pela Proposição 2.10 temos que
 
 ```{math}
 :enumerated: false
@@ -502,16 +480,14 @@ Portanto $m\left(\bigcup_{k \in \bN} E_k\right) = \sum_{k \in \bN} m(E_k)$.
 :::
 ::::
 
-::::{admonition} Proposição 12
+::::{proposicao} 2.15
 :label: prop-12-lebesgue-complete
-:class: important
 
 O espaço de medida $\lebesgueM$ é completo.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
-Seja $A \subseteq E$, com $E \in \mcal{M}$ e $m(E) = 0$. Assim, $m^*(E) = 0$, e como $A \subseteq E$, $m^*(A) \le m^*(E) = 0$. Logo $m^*(A) = 0$ e, pela Proposição 5, concluímos que $A \in \mcal{M}$.
+Seja $A \subseteq E$, com $E \in \mcal{M}$ e $m(E) = 0$. Assim, $m^*(E) = 0$, e como $A \subseteq E$, $m^*(A) \le m^*(E) = 0$. Logo $m^*(A) = 0$ e, pela Proposição 2.8, concluímos que $A \in \mcal{M}$.
 :::
 ::::
 
@@ -519,9 +495,8 @@ Seja $A \subseteq E$, com $E \in \mcal{M}$ e $m(E) = 0$. Assim, $m^*(E) = 0$, e 
 
 Vimos que se $E$ é mensurável, $m^*(E) < +\infty$ e $E \subseteq A$, então $m^*(A) = m^*(A \cap E) + m^*(A \cap E^c) \implies m^*(A \setminus E) = m^*(A) - m^*(E)$.
 
-::::{admonition} Teorema 1 — Aproximação por abertos e Gδ
+::::{teorema} 2.1 (Aproximação por abertos e Gδ)
 :label: thm-approx-open
-:class: important
 
 Seja $E \in \pset{\bR}$. São equivalentes:
 
@@ -533,8 +508,7 @@ Seja $E \in \pset{\bR}$. São equivalentes:
 3. Existe um conjunto $G_\delta$, $G$, com $E \subseteq G$, tal que $m^*(G \setminus E) = 0$.
 :::
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 $(i) \Rightarrow (ii)$ Seja $E$ um conjunto mensurável. Suponha que $m^*(E) < +\infty$.
 Dado $\epsilon > 0$, existe uma coleção enumerável de intervalos abertos $\{I_k\}_{k \in \bN}$ tais que
@@ -583,9 +557,8 @@ $(iii) \Rightarrow (i)$ Temos que todo $G_\delta$ é mensurável. Além disso, c
 
 O próximo teorema segue diretamente das leis de De Morgan e do teorema anterior.
 
-::::{admonition} Teorema 2 — Aproximação por fechados e Fσ
+::::{teorema} 2.2 (Aproximação por fechados e Fσ)
 :label: thm-approx-closed
-:class: important
 
 Seja $E \in \pset{\bR}$. São equivalentes:
 
@@ -598,9 +571,8 @@ Seja $E \in \pset{\bR}$. São equivalentes:
 :::
 ::::
 
-::::{admonition} Teorema 3 — Aproximação por uniões finitas de intervalos
+::::{teorema} 2.3 (Aproximação por uniões finitas de intervalos)
 :label: thm-approx-finite-intervals
-:class: important
 
 Seja $E$ um conjunto mensurável com $m(E) < +\infty$. Então, para cada $\epsilon > 0$, existe uma coleção finita de intervalos abertos disjuntos $\{I_k\}_{k=1}^n$ tais que, se $\mcal O = \bigcup_{k=1}^n I_k$, então
 
@@ -610,8 +582,7 @@ Seja $E$ um conjunto mensurável com $m(E) < +\infty$. Então, para cada $\epsil
 m^*(E \setminus \mcal O) + m^*(\mcal O \setminus E) < \epsilon.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Pelos teoremas anteriores, como $E$ é mensurável, existe um aberto $U$ tal que $E \subseteq U$ e $m^*(U \setminus E) < \frac{\epsilon}{2}$.
 Como $m^*(U) = m^*(U \cap E) + m^*(U \cap E^c) = m^*(E) + m^*(U \setminus E)$, temos que $m^*(U) < +\infty$.
@@ -661,14 +632,12 @@ Assim, o teorema anterior pode ser escrito por $m^*(E \Delta \mcal O) < \epsilon
 
 Vejamos agora que existem conjuntos que não são mensuráveis. Primeiramente, vejamos alguns resultados técnicos.
 
-::::{admonition} Lema 2
+::::{lema} 2.2
 :label: lemma-2-bounded-translations
-:class: important
 
 Seja $E$ um conjunto limitado. Suponha que existe um conjunto enumerável limitado $\Lambda$ para o qual a coleção de translações de $E$, $\{E + \lambda\}_{\lambda \in \Lambda}$ seja disjunta. Então $m^*(E) = 0$.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Como a translação de um conjunto mensurável é mensurável, temos que
 
@@ -698,19 +667,17 @@ Um conjunto de escolha $C$ possui as seguintes propriedades:
 
 Desta forma, para todo $\Lambda \subseteq \mbb Q$, temos que $\{C + \lambda\}_{\lambda \in \Lambda}$ é uma coleção disjunta.
 
-::::{admonition} Teorema 4 — Vitali
+::::{teorema} 2.4 (Vitali)
 :label: thm-vitali
-:class: important
 
 Todo conjunto $E$ de números reais com medida exterior positiva possui um subconjunto não mensurável.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Podemos supor sem perda de generalidade que $0 < m^*(E) < +\infty$. Seja $C_E$ qualquer conjunto de escolha de $E$. Provaremos que não é mensurável.
 
 Suponha que $C_E$ seja mensurável. Como $E$ é limitado, existe $b > 0$ tal que $E \subseteq [-b, b]$.
-Seja $\Lambda_0 = [-2b, 2b] \cap \mbb Q$. Como $\{C_E + \lambda\}_{\lambda \in \Lambda_0}$ são disjuntos, pelo Lema 2 concluímos que $m(C_E) = 0$.
+Seja $\Lambda_0 = [-2b, 2b] \cap \mbb Q$. Como $\{C_E + \lambda\}_{\lambda \in \Lambda_0}$ são disjuntos, pelo Lema 2.2 concluímos que $m(C_E) = 0$.
 Assim, pela aditividade e invariância por translação da medida, temos que
 
 ```{math}
@@ -739,9 +706,8 @@ contradizendo o fato que $m^*(E) > 0$. Portanto $C_E$ não é mensurável!
 :::
 ::::
 
-:::{admonition} Corolário 1
+:::{corolario} 2.1
 :label: cor-1-non-additive-sets
-:class: tip
 
 Existem conjuntos disjuntos $A$ e $B$ tais que $m^*(A \cup B) < m^*(A) + m^*(B)$.
 :::

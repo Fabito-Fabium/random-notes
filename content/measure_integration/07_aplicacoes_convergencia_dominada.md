@@ -1,6 +1,9 @@
 ---
 title: Aplicações do Teorema da Convergência Dominada
 short_title: Convergência Dominada — Aplicações
+downloads:
+  - id: page-aplicacoes-convergencia-dominada-pdf
+    title: Baixar PDF desta página
 ---
 
 ## Aplicações do Teorema da Convergência Dominada
@@ -9,9 +12,8 @@ short_title: Convergência Dominada — Aplicações
 
 Sejam $(X, \mathcal{F}, \mu)$ um espaço de medida e $f: X \times [a,b] \rightarrow \mathbb{R}$ uma função tal que, para cada $t \in [a,b]$ fixado, $f(\cdot, t) \in \mathcal{M}(X,\mathcal{F})$.
 
-::::{admonition} Proposição 1
+::::{proposicao} 3.5
 :label: prop-param-limite
-:class: important
 
 Suponha que para algum $t_0 \in [a,b]$ vale que $\lim_{t \rightarrow t_0} f(x,t) = f(x,t_0)$. Se existe $g \in L(X, \mathcal{F}, \mu)$ tal que $|f(x,t)| \le g(x)$, $\forall (x,t) \in X \times [a,b]$, então
 
@@ -21,8 +23,7 @@ Suponha que para algum $t_0 \in [a,b]$ vale que $\lim_{t \rightarrow t_0} f(x,t)
 \lim_{t \rightarrow t_0} \int f(x,t) \, d\mu = \int f(x,t_0) \, d\mu.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Seja $(t_n)$ uma sequência em $[a,b]$ tal que $\lim t_n = t_0$ e considere $f_n(x) = f(x,t_n)$. Assim,
 
@@ -50,9 +51,8 @@ Como o resultado vale para qualquer sequência $(t_n)$ tal que $t_n \rightarrow 
 :::
 ::::
 
-:::{admonition} Corolário 1
+:::{corolario} 3.6
 :label: cor-param-continuidade
-:class: tip
 
 Se $f(x, \cdot)$ é contínua em $[a,b]$, para todo $x \in X$, e existe $g \in L(X, \mathcal{F}, \mu)$ tal que $|f(x,t)| \le g(x)$, então a função $F: [a,b] \rightarrow \mathbb{R}$ dada por
 
@@ -65,9 +65,8 @@ F(t) = \int f(x,t) \, d\mu
 é contínua.
 :::
 
-::::{admonition} Proposição 2
+::::{proposicao} 3.6
 :label: prop-param-derivada
-:class: important
 
 Suponha que para algum $t_0 \in [a,b]$, $f(\cdot, t_0) \in L(X, \mathcal{F}, \mu)$, que $\frac{\partial f}{\partial t}$ existe em $X \times [a,b]$ e que existe $g \in L(X, \mathcal{F}, \mu)$ tal que
 
@@ -85,8 +84,7 @@ Então a função $F$ definida anteriormente é derivável em $[a,b]$ e
 \frac{dF}{dt}(t) = \frac{d}{dt} \int f(x,t) \, d\mu = \int \frac{\partial f}{\partial t}(x,t) \, d\mu.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Procedemos como anteriormente. Seja $p \in [a,b]$ e $(t_n)$ uma sequência em $[a,b]$, com $t_n \neq p$, e $\lim t_n = p$. Assim, para cada $x \in X$, temos que
 
@@ -126,9 +124,8 @@ Portanto, $F$ é derivável em $p$ e $\frac{dF}{dt}(p) = \int \frac{\partial f}{
 :::
 ::::
 
-::::{admonition} Proposição 3
+::::{proposicao} 3.7
 :label: prop-param-fubini
-:class: important
 
 Se $f(x, \cdot)$ é contínua em $[a,b]$, para todo $x \in X$, e existe $g \in L(X, \mathcal{F}, \mu)$ tal que $|f(x,t)| \le g(x)$, então
 
@@ -140,8 +137,7 @@ Se $f(x, \cdot)$ é contínua em $[a,b]$, para todo $x \in X$, e existe $g \in L
 
 em que as integrais em $t$ são de Riemann.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Do Teorema Fundamental do Cálculo, se $\varphi: [a,b] \rightarrow \mathbb{R}$ é contínua, então $\frac{d}{dt} \int_a^t \varphi(s) \, ds = \varphi(t)$. Defina $h: X \times [a,b] \rightarrow \mathbb{R}$ por
 
@@ -200,9 +196,8 @@ Dizemos que $f$ é Riemann integrável se $\underline{\int_a^b} f(x) \, dx = \ov
 
 Seja $(\mathbb{R}, \mathcal{M}, m)$ o espaço de medida de Lebesgue.
 
-::::{admonition} Teorema 1
+::::{teorema} 3.4
 :label: thm-riemann-lebesgue
-:class: important
 
 Seja $f: [a,b] \rightarrow \mathbb{R}$ uma função limitada. Se $f$ é Riemann integrável, então $f$ é Lebesgue mensurável, integrável e
 
@@ -212,8 +207,7 @@ Seja $f: [a,b] \rightarrow \mathbb{R}$ uma função limitada. Se $f$ é Riemann 
 \int_a^b f(x) \, dx = \int_{[a,b]} f \, dm.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Para cada partição $P$, considere $g_P(x) = \sum m_i \chi_{(t_{i-1}, t_i]}$ e $G_P(x) = \sum M_i \chi_{(t_{i-1}, t_i]}$. Note que
 
@@ -252,9 +246,8 @@ Em particular, $\int_{[a,b]} (G - g) \, dm = 0$, e portanto $G - g = 0$ m-q.t.p.
 
 Para integrais impróprias é preciso de mais cuidado.
 
-::::{admonition} Proposição 4
+::::{proposicao} 3.8
 :label: prop-improprias-lebesgue
-:class: important
 
 Seja $f: [a, +\infty) \rightarrow \mathbb{R}$ uma função tal que para cada $b > a$, $f$ é limitada e Riemann integrável em $[a,b]$. Se $f \in L([a, +\infty), \mathcal{M}, m)$ (ou seja, $f$ é integrável), então
 
@@ -264,8 +257,7 @@ Seja $f: [a, +\infty) \rightarrow \mathbb{R}$ uma função tal que para cada $b 
 \int_a^{+\infty} f(x) \, dx = \lim_{b \rightarrow +\infty} \int_a^b f(x) \, dx = \int_{[a, +\infty)} f \, dm.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Seja $(b_k)$ uma sequência com $b_k > a$, tal que $\lim b_k = +\infty$. Considere $g_k = f \chi_{[a,b_k]}$. Assim, $\lim g_k = f$, $\int g_k \, dm = \int_{[a,b_k]} f \, dm = \int_a^{b_k} f(x) \, dx$, e $|g_k(x)| \le |f(x)|$.
 

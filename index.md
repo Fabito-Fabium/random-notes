@@ -13,6 +13,6 @@ A ideia é utilizar esta página como consulta rápida de conceitos que aprendi 
 
 ## Conteúdo
 
-- **[Medida e Integração](measure_integration/index.md)** — σ-álgebras, funções mensuráveis,
+- **[Medida e Integração](content/measure_integration/index.md)** — σ-álgebras, funções mensuráveis,
   a reta estendida, medidas, a medida de Lebesgue, integração em espaços de medida e
   os espaços $L^p$.

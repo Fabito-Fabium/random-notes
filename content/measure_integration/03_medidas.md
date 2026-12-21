@@ -1,13 +1,15 @@
 ---
 title: Medidas
 short_title: Medidas
+downloads:
+  - id: page-medidas-pdf
+    title: Baixar PDF desta página
 ---
 
 ## Medidas
 
-::::{admonition} Definição 1 — Medida
+::::{definicao} 2.1 (Medida)
 :label: def-measure
-:class: note
 
 Sejam $(X, \mcal{F})$ um espaço mensurável. Dizemos que $\mu: \mcal{F} \rightarrow \xbR$ é uma medida se satisfizer as seguintes condições:
 
@@ -50,16 +52,14 @@ Dizemos que uma medida é **finita** se $\mu(X) < +\infty$. Dizemos que é **$\s
 
 3. Considere $(\bR, \borelR)$. Definiremos nas próximas aulas uma medida $\mu: \borelR \rightarrow \xbR$ em que $\mu((a,b)) = b - a$. Essa medida coincide com o valor da medida de Lebesgue (que também definiremos nas próximas aulas). Essa medida é chamada de *medida de Borel*.
 
-:::{admonition} Definição 2 — Espaço de medida
+:::{definicao} 2.2 (Espaço de medida)
 :label: def-measure-space
-:class: note
 
 Chamamos $(X, \mcal{F}, \mu)$ de espaço de medida, em que $(X, \mcal{F})$ é um espaço mensurável e $\mu$ é uma medida.
 :::
 
-::::{admonition} Lema 1
+::::{lema} 2.1
 :label: lemma-disjointify
-:class: important
 
 Seja $(X, \mcal{F})$ um espaço mensurável e $\{A_n\}_{n \in \bN}$ uma sequência em $\mcal{F}$. Então existe uma sequência $\{B_n\}_{n \in \bN}$ em $\mcal{F}$ tal que:
 
@@ -71,8 +71,7 @@ Seja $(X, \mcal{F})$ um espaço mensurável e $\{A_n\}_{n \in \bN}$ uma sequênc
 3. $\bigcup_{n \in \bN} A_n = \bigcup_{n \in \bN} B_n$.
 :::
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Defina $B_1 := A_1$ e $B_n := A_n \cap \left[ \bigcup_{j=1}^{n-1} A_j \right]^c$ para $n \ge 2$.
 Como $\mcal{F}$ é $\sigmaalg$, segue que $B_n \in \mcal{F}, \forall n \in \bN$. Para $n \neq m$, temos por construção que $B_n \cap B_m = \emptyset$, bem como $B_n \subseteq A_n, \forall n \in \bN$.
@@ -95,19 +94,20 @@ Então $x \in A_{n_0}$ e $x \notin A_j$, para $j=1,\dots,n_0-1$, ou seja, $x \in
 
 ### Propriedades de Medidas
 
-::::{admonition} Proposição 1
+::::{proposicao} 2.1
 :label: prop-measure-properties
-:class: important
 
 Seja $(X, \mcal{F}, \mu)$ um espaço de medida.
 
-1) **Aditividade Finita:** Se $\{E_k\}_{k=1}^n$ é uma coleção finita disjunta de conjuntos em $\mcal{F}$, então $\mu\left(\bigcup_{k=1}^n E_k\right) = \sum_{k=1}^n \mu(E_k)$.
-2) **Monotonicidade:** Se $A, B \in \mcal{F}$ e $A \subseteq B$, então $\mu(A) \le \mu(B)$.
-3) **Excisão:** Se $A, B \in \mcal{F}$ com $A \subseteq B$ e $\mu(A) < +\infty$, então $\mu(B \setminus A) = \mu(B) - \mu(A)$. Em particular, se $\mu(A) = 0$, então $\mu(B \setminus A) = \mu(B)$.
+1) (prop-measure-properties-1)=
+   **Aditividade Finita:** Se $\{E_k\}_{k=1}^n$ é uma coleção finita disjunta de conjuntos em $\mcal{F}$, então $\mu\left(\bigcup_{k=1}^n E_k\right) = \sum_{k=1}^n \mu(E_k)$.
+2) (prop-measure-properties-2)=
+   **Monotonicidade:** Se $A, B \in \mcal{F}$ e $A \subseteq B$, então $\mu(A) \le \mu(B)$.
+3) (prop-measure-properties-3)=
+   **Excisão:** Se $A, B \in \mcal{F}$ com $A \subseteq B$ e $\mu(A) < +\infty$, então $\mu(B \setminus A) = \mu(B) - \mu(A)$. Em particular, se $\mu(A) = 0$, então $\mu(B \setminus A) = \mu(B)$.
 4) **Subaditividade Enumerável:** Se $E \in \mcal{F}$ e $\{E_k\}_{k \in \bN}$ é uma coleção enumerável de conjuntos em $\mcal{F}$ tal que $E \subseteq \bigcup_{k \in \bN} E_k$, então $\mu(E) \le \sum_{k \in \bN} \mu(E_k)$.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 **1)** Dada uma sequência disjunta $\{E_k\}$ em $\mcal F$ com $E_k \neq \emptyset$ para finitos $k \in \bN$, reordene a sequência de modo que $E_k = \emptyset$ para $k > n \in \bN$. Dessa forma, $\{E_k\}_{k \in \bN}$ é uma coleção enumerável de conjuntos disjuntos. Como $\mu(\emptyset) = 0$, obtemos:
 
@@ -117,7 +117,7 @@ Seja $(X, \mcal{F}, \mu)$ um espaço de medida.
 \mu\left(\bigcup_{k=1}^n E_k\right) = \mu\left(\bigcup_{k \in \bN} E_k\right) = \sum_{k=1}^{+\infty} \mu(E_k) = \sum_{k=1}^n \mu(E_k).
 ```
 
-**2)** Sejam $A, B \in \mcal{F}$ com $A \subseteq B$. Assim, $B = A \cup (B \setminus A)$ e $B \setminus A = B \cap A^c \in \mcal{F}$. Pelo item 1,
+**2)** Sejam $A, B \in \mcal{F}$ com $A \subseteq B$. Assim, $B = A \cup (B \setminus A)$ e $B \setminus A = B \cap A^c \in \mcal{F}$. Pelo [item 1)](#prop-measure-properties-1),
 
 ```{math}
 :enumerated: false
@@ -129,7 +129,7 @@ pois $A \cap (B \setminus A) = \emptyset$ e $\mu(B \setminus A) \ge 0$.
 
 **3)** Do item anterior, obtemos $\mu(B) = \mu(A) + \mu(B \setminus A)$. Como $\mu(A) < +\infty$, podemos subtrair $\mu(A)$ e obter $\mu(B \setminus A) = \mu(B) - \mu(A)$. Em particular, se $\mu(A) = 0$, $\mu(B \setminus A) = \mu(B)$.
 
-**4)** Seja $\{E_k\}_{k \in \bN}$ uma coleção enumerável de conjuntos em $\mcal{F}$ tal que $E \subseteq \bigcup_{k \in \bN} E_k$ com $E \in \mcal{F}$. Pelo item 2, $\mu(E) \le \mu\left(\bigcup_{k \in \bN} E_k\right)$. Pelo Lema 1, existe uma sequência $\{B_k\}_{k \in \bN}$ em $\mcal{F}$, disjunta, tais que $B_k \subseteq E_k, \forall k \in \bN$ e $\bigcup_{k \in \bN} B_k = \bigcup_{k \in \bN} E_k$. Portanto,
+**4)** Seja $\{E_k\}_{k \in \bN}$ uma coleção enumerável de conjuntos em $\mcal{F}$ tal que $E \subseteq \bigcup_{k \in \bN} E_k$ com $E \in \mcal{F}$. Pelo [item 2)](#prop-measure-properties-2), $\mu(E) \le \mu\left(\bigcup_{k \in \bN} E_k\right)$. Pelo Lema 2.1, existe uma sequência $\{B_k\}_{k \in \bN}$ em $\mcal{F}$, disjunta, tais que $B_k \subseteq E_k, \forall k \in \bN$ e $\bigcup_{k \in \bN} B_k = \bigcup_{k \in \bN} E_k$. Portanto,
 
 ```{math}
 :enumerated: false
@@ -139,16 +139,14 @@ pois $A \cap (B \setminus A) = \emptyset$ e $\mu(B \setminus A) \ge 0$.
 :::
 ::::
 
-:::{admonition} Definição 3 — Sequências monótonas de conjuntos
+:::{definicao} 2.3 (Sequências monótonas de conjuntos)
 :label: def-monotone-sequence
-:class: note
 
 Seja $\{A_k\}_{k \in \bN}$ uma sequência de conjuntos. Dizemos que a sequência é crescente se $A_k \subseteq A_{k+1}, \forall k \in \bN$, e decrescente se $A_k \supseteq A_{k+1}, \forall k \in \bN$.
 :::
 
-::::{admonition} Proposição 2 — Continuidade da Medida
+::::{proposicao} 2.2 (Continuidade da Medida)
 :label: prop-measure-continuity
-:class: important
 
 Seja $(X, \mcal{F}, \mu)$ um espaço de medida.
 
@@ -159,8 +157,7 @@ Seja $(X, \mcal{F}, \mu)$ um espaço de medida.
 2. Se $\{F_k\}_{k \in \bN}$ é uma sequência decrescente em $\mcal{F}$ com $\mu(F_1) < +\infty$, então $\mu\left(\bigcap_{k \in \bN} F_k\right) = \lim_{k \to \infty} \mu(F_k)$.
 :::
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 **a)** Se para algum $n \in \bN$ tivermos $\mu(E_n) = +\infty$, a igualdade já é satisfeita. Suponha então que $\mu(E_n) < +\infty, \forall n \in \bN$. Considere a sequência $\{A_k\}_{k \in \bN}$ dada por $A_1 = E_1$ e $A_k = E_k \setminus E_{k-1}$ para $k \ge 2$. Note que $A_k \cap A_m = \emptyset$ se $k \neq m$, e que $\bigcup_{k=1}^n A_k = E_n, \forall n \in \bN$, logo $\bigcup_{k \in \bN} A_k = \bigcup_{k \in \bN} E_k$. Portanto, pelas propriedades de medida, obtemos:
 
@@ -199,9 +196,8 @@ Combinando as duas igualdades e usando novamente que $\mu(F_1) < +\infty$, segue
 :::
 ::::
 
-:::{admonition} Definição 4 — Propriedades válidas em quase-μ todo ponto (μ-q.t.p.)
+:::{definicao} 2.4 (Propriedades válidas em quase-μ todo ponto (μ-q.t.p.))
 :label: def-qtp
-:class: note
 
 Dizemos que uma propriedade $P$ vale em quase-$\mu$ todo ponto num espaço de medida $(X, \mcal{F}, \mu)$ se existe um conjunto $N \in \mcal{F}$ com $\mu(N) = 0$, tal que a propriedade $P$ é válida em $X \setminus N$.
 :::
@@ -210,9 +206,8 @@ Por exemplo, dizemos que $f, g: X \to \xbR$ são **iguais em quase todo ponto** 
 
 Dizemos que $f_n$ **converge para $f$ pontualmente em quase todo ponto** se existe $N \in \mcal{F}$ com $\mu(N) = 0$ tal que $f_n(x) \to f(x), \forall x \in X \setminus N$. Neste caso, escrevemos $f_n \to f$ q.t.p.
 
-:::{admonition} Definição 5 — Espaços de medida completos
+:::{definicao} 2.5 (Espaços de medida completos)
 :label: def-complete-measure-space
-:class: note
 
 Dizemos que um espaço de medida $(X, \mcal{F}, \mu)$ é completo se todo subconjunto de um conjunto mensurável de medida nula é mensurável, isto é:
 
@@ -225,14 +220,12 @@ A \subseteq E, \; E \in \mcal{F} \; \text{e} \; \mu(E) = 0 \implies A \in \mcal{
 Note que neste caso, $\mu(A) = 0$.
 :::
 
-::::{admonition} Proposição 3
+::::{proposicao} 2.3
 :label: prop-complete-ae-measurable
-:class: important
 
 Seja $(X, \mcal{F}, \mu)$ um espaço de medida completo e $f, g: X \to \xbR$ funções. Se $f$ é mensurável e $f=g$ $\mu$-q.t.p., então $g$ é mensurável.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Suponha que $f$ é mensurável e $f=g$ $\mu$-q.t.p., ou seja, existe $N \in \mcal{F}$ tal que $\mu(N) = 0$ e $f(x) = g(x), \forall x \in N^c$.
 Defina $A = \set{x \in X \st f(x) \neq g(x)}$. Temos que $A \subseteq N$. Como $(X, \mcal{F}, \mu)$ é completo, $A \in \mcal{F}$ e $\mu(A) = 0$.

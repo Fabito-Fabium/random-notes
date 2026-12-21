@@ -1,6 +1,9 @@
 ---
 title: Integração de Funções Mensuráveis Não-Negativas
 short_title: Integração
+downloads:
+  - id: page-integracao-pdf
+    title: Baixar PDF desta página
 ---
 
 ## Integração
@@ -9,9 +12,8 @@ short_title: Integração
 
 Seja $(X, \mcal{F}, \mu)$ um espaço de medida. Denotaremos por $\mcal{M}(X, \mcal{F})$ o espaço das funções $X \rightarrow \overline{\bR}$ mensuráveis e por $\mcal{M}^+(X, \mcal{F})$ o conjunto das funções em $\mcal{M}(X, \mcal{F})$ que assumem valores não-negativos.
 
-:::{admonition} Definição 1 — Função simples
+:::{definicao} 3.1 (Função simples)
 :label: def-simple-function
-:class: note
 
 Dizemos que uma função $\varphi: X \rightarrow \bR$ é **simples** se ela assume apenas um número finito de valores. Neste caso, ela pode ser escrita na forma
 
@@ -24,9 +26,8 @@ Dizemos que uma função $\varphi: X \rightarrow \bR$ é **simples** se ela assu
 Dentre as representações de $\varphi$, existe uma **única representação padrão**, em que cada $a_j$ são distintos e os conjuntos $E_j$ são disjuntos com $X = \bigcup_{j=1}^n E_j$.
 :::
 
-:::{admonition} Definição 2 — Integral de função simples
+:::{definicao} 3.2 (Integral de função simples)
 :label: def-integral-simple-function
-:class: note
 
 Seja $\varphi \in \mcal{M}^+(X, \mcal{F})$ uma função simples com representação padrão $\varphi = \sum_{j=1}^n a_j \chi_{E_j}$. Definimos a **integral de $\varphi$ com respeito a $\mu$** como
 
@@ -39,9 +40,8 @@ Seja $\varphi \in \mcal{M}^+(X, \mcal{F})$ uma função simples com representaç
 
 Lembremos das convenções em $\overline{\bR}$: $x + (+\infty) = (+\infty) + x = +\infty$, e $x \cdot (+\infty) = (+\infty) \cdot x = +\infty$ se $x > 0$, bem como $0 \cdot (+\infty) = (+\infty) \cdot 0 = 0$.
 
-:::::{admonition} Proposição 1
+:::::{proposicao} 3.1
 :label: prop-simple-integral-properties
-:class: important
 
 Sejam $\varphi, \psi \in \mcal{M}^+(X, \mcal{F})$ funções simples. Então:
 
@@ -54,8 +54,7 @@ Sejam $\varphi, \psi \in \mcal{M}^+(X, \mcal{F})$ funções simples. Então:
 4. A aplicação $\lambda: \mcal{F} \rightarrow \overline{\bR}$ dada por $\lambda(E) \coloneq \int \varphi \chi_E \, d\mu$ é uma medida em $(X, \mcal{F})$.
 :::
 
-::::{admonition} Demonstração
-:class: dropdown
+::::{demonstracao}
 
 :::{div}
 :class: alpha-list
@@ -136,9 +135,8 @@ Assim, $\varphi = 1 \cdot \chi_{\mbb{Q}} + 0 \cdot \chi_{\bR \setminus \mbb{Q}}$
 
 ### Funções Mensuráveis Não-Negativas
 
-:::{admonition} Definição 3 — Integral de função não-negativa
+:::{definicao} 3.3 (Integral de função não-negativa)
 :label: def-integral-nonnegative
-:class: note
 
 Seja $(X, \mcal{F}, \mu)$ um espaço de medida e $f \in \mcal{M}^+(X, \mcal{F})$. Definimos a **integral de $f$ com respeito a $\mu$** como
 
@@ -157,9 +155,8 @@ Para $E \in \mcal{F}$, definimos a integral de $f$ sobre $E$ com respeito a $\mu
 ```
 :::
 
-:::::{admonition} Proposição 2
+:::::{proposicao} 3.2
 :label: prop-integral-monotonicity
-:class: important
 
 Seja $(X, \mcal{F}, \mu)$ um espaço de medida.
 
@@ -170,8 +167,7 @@ Seja $(X, \mcal{F}, \mu)$ um espaço de medida.
 2. Se $E, F \in \mcal{F}$ e $E \subseteq F$, então $\int_E f \, d\mu \le \int_F f \, d\mu$.
 :::
 
-::::{admonition} Demonstração
-:class: dropdown
+::::{demonstracao}
 
 :::{div}
 :class: alpha-list
@@ -189,9 +185,8 @@ Seja $(X, \mcal{F}, \mu)$ um espaço de medida.
 ::::
 :::::
 
-::::{admonition} Proposição 3 — Desigualdade de Chebyshev
+::::{proposicao} 3.3 (Desigualdade de Chebyshev)
 :label: prop-chebyshev
-:class: important
 
 Seja $(X, \mcal{F}, \mu)$ um espaço de medida, $f \in \mcal{M}^+(X, \mcal{F})$ e $\lambda > 0$. Considere $E_\lambda = \{x \in X \st f(x) \ge \lambda\}$. Então
 
@@ -201,8 +196,7 @@ Seja $(X, \mcal{F}, \mu)$ um espaço de medida, $f \in \mcal{M}^+(X, \mcal{F})$ 
 \mu(E_\lambda) \le \frac{1}{\lambda} \int f \, d\mu.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Considere a função simples $\lambda \chi_{E_\lambda} \in \mcal{M}^+(X, \mcal{F})$. Note que $\lambda \chi_{E_\lambda}(x) \le f(x)$, $\forall x \in X$. Logo,
 
@@ -214,16 +208,14 @@ Considere a função simples $\lambda \chi_{E_\lambda} \in \mcal{M}^+(X, \mcal{F
 :::
 ::::
 
-::::{admonition} Corolário 1
+::::{corolario} 3.1
 :label: cor-integral-finite-ae
-:class: tip
 
 Seja $(X, \mcal{F}, \mu)$ um espaço de medida e $f \in \mcal{M}^+(X, \mcal{F})$ tal que $\int f \, d\mu < +\infty$. Então $f$ é finita $\mu$-q.t.p. e o conjunto $E = \{x \in X \st f(x) > 0\}$ é $\sigma$-finito.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
-Mostraremos que o conjunto $E_\infty = \{x \in X \st f(x) = +\infty\}$ tem medida nula. Para cada $n \in \bN$, defina $E_n = \{x \in X \st f(x) > n\}$. Note que $E_n \supseteq E_{n+1}$. Pela Desigualdade de Chebyshev ({ref}`prop-chebyshev`), $\mu(E_n) \le \frac{1}{n} \int f \, d\mu < +\infty$.
+Mostraremos que o conjunto $E_\infty = \{x \in X \st f(x) = +\infty\}$ tem medida nula. Para cada $n \in \bN$, defina $E_n = \{x \in X \st f(x) > n\}$. Note que $E_n \supseteq E_{n+1}$. Pela [Desigualdade de Chebyshev](#prop-chebyshev), $\mu(E_n) \le \frac{1}{n} \int f \, d\mu < +\infty$.
 
 Como $E_\infty = \bigcap_{n \in \bN} E_n$, temos por continuidade da medida que $\mu(E_\infty) = \lim_{n \to \infty} \mu(E_n)$. Uma vez que $\mu(E_n) \le \frac{1}{n} \int f \, d\mu$, $\forall n \in \bN$, segue que $\lim_{n \to \infty} \mu(E_n) = 0$. Portanto $\mu(E_\infty) = 0$, o que implica que $f$ é finita $\mu$-q.t.p.
 
@@ -233,9 +225,8 @@ Analogamente, note que $E_{1/n} = \{x \in X \st f(x) > 1/n\}$ tem medida $\mu(E_
 
 ### O Teorema da Convergência Monótona
 
-::::{admonition} Teorema 1 — Convergência Monótona
+::::{teorema} 3.1 (Convergência Monótona)
 :label: thm-monotone-convergence
-:class: important
 
 Seja $(X, \mcal{F}, \mu)$ um espaço de medida e $(f_n)_{n \in \bN}$ uma sequência não-decrescente de funções em $\mcal{M}^+(X, \mcal{F})$ que converge pontualmente para $f$, isto é, $f_n(x) \le f_{n+1}(x)$, $\forall n \in \bN, x \in X$ e $\lim_{n \to \infty} f_n(x) = f(x)$, $\forall x \in X$. Então
 
@@ -245,8 +236,7 @@ Seja $(X, \mcal{F}, \mu)$ um espaço de medida e $(f_n)_{n \in \bN}$ uma sequên
 \int \left( \lim_{n \to \infty} f_n \right) d\mu = \int f \, d\mu = \lim_{n \to \infty} \int f_n \, d\mu.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Como $f$ é o limite pontual de uma sequência em $\mcal{M}^+(X, \mcal{F})$, então $f \in \mcal{M}^+(X, \mcal{F})$. Note que $f_n(x) \le f_{n+1}(x) \le f(x)$, $\forall x \in X$. Assim, pela monotonicidade, temos que
 

@@ -1,13 +1,15 @@
 ---
 title: Funções Integráveis
 short_title: Funções Integráveis
+downloads:
+  - id: page-funcoes-integraveis-pdf
+    title: Baixar PDF desta página
 ---
 
 ## Consequências do Teorema da Convergência Monótona
 
-::::{admonition} Corolário 1
+::::{corolario} 3.2
 :label: cor-nonneg-linearity
-:class: tip
 
 Sejam $f, g \in \mcal{M}^+(X, \mcal{F})$ e $c \ge 0$. Então $cf + g \in \mcal{M}^+(X, \mcal{F})$ e
 
@@ -17,8 +19,7 @@ Sejam $f, g \in \mcal{M}^+(X, \mcal{F})$ e $c \ge 0$. Então $cf + g \in \mcal{M
 \int (cf + g) \, d\mu = c \int f \, d\mu + \int g \, d\mu.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 O caso $c = 0$ é imediato. Suponha $c > 0$ e $f, g \in \mcal{M}^+(X, \mcal{F})$. Pelo Teorema de aproximação por funções simples, existem sequências $(\varphi_n)$ e $(\psi_n)$ de funções mensuráveis simples, não-decrescentes, que convergem para $f$ e $g$, respectivamente.
 Com isso, a sequência $(c\varphi_n + \psi_n)$ também é simples, não-decrescente e converge pontualmente para $cf + g$.
@@ -58,9 +59,8 @@ Por outro lado, $\int f_n \, dm = \int \chi_{[n, n+1]} \, dm = 1$. Logo, $\lim \
 
 Na realidade é sempre válida uma desigualdade num contexto mais geral, como veremos a seguir.
 
-::::{admonition} Lema 1 — Fatou
+::::{lema} 3.1 (Fatou)
 :label: lemma-fatou
-:class: important
 
 Seja $(f_n)_{n \in \bN}$ uma sequência em $\mcal{M}^+(X, \mcal{F})$. Então
 
@@ -70,8 +70,7 @@ Seja $(f_n)_{n \in \bN}$ uma sequência em $\mcal{M}^+(X, \mcal{F})$. Então
 \int \liminf f_n \, d\mu \le \liminf \int f_n \, d\mu.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Seja $g_m \coloneq \inf_{n \ge m} f_n$. Já vimos que $g_m \in \mcal{M}^+(X, \mcal{F})$ e, por construção, $g_m \le g_{m+1}$, $\forall m \in \bN$.
 Além disso, $g_m \le f_n$, $\forall n \ge m$,
@@ -93,18 +92,16 @@ Como $(g_m)$ é não-decrescente e $\lim g_m = \liminf f_n$, obtemos do Teorema 
 :::
 ::::
 
-::::{admonition} Corolário 2
+::::{corolario} 3.3
 :label: cor-zero-iff-zero-integral
-:class: tip
 
 Sejam $(X, \mcal{F}, \mu)$ um espaço de medida e $f \in \mcal{M}^+(X, \mcal{F})$. Temos que $f = 0$ $\mu$-q.t.p. se, e somente se, $\int f \, d\mu = 0$.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 ($\Rightarrow$) Suponha que $f = 0$ $\mu$-q.t.p. Assim, existe $N \in \mcal{F}$ tal que $f(x) = 0, \forall x \in N^c$ e $\mu(N) = 0$.
 Desta forma, o conjunto $E = \{x \in X \st f(x) > 0\}$ satisfaz $E \subseteq N$, logo $\mu(E) = 0$.
-Considere a sequência $f_n = n \chi_E$. Como $f(x) \le \liminf f_n(x)$, $\forall x \in X$ (já que em $E$, $f_n \to +\infty$ e em $E^c$, $f=0$), pelo Lema de Fatou ({ref}`lemma-fatou`) concluímos que
+Considere a sequência $f_n = n \chi_E$. Como $f(x) \le \liminf f_n(x)$, $\forall x \in X$ (já que em $E$, $f_n \to +\infty$ e em $E^c$, $f=0$), pelo [Lema de Fatou](#lemma-fatou) concluímos que
 
 ```{math}
 :enumerated: false
@@ -126,9 +123,8 @@ Como $\{x \in X \st f(x) > 0\} = \bigcup_{n \in \bN} E_{1/n}$, segue que $\mu(\{
 :::
 ::::
 
-::::{admonition} Corolário 3
+::::{corolario} 3.4
 :label: cor-monotone-ae-convergence
-:class: tip
 
 Seja $(X, \mcal{F}, \mu)$ um espaço de medida e $(f_n)_{n \in \bN}$ uma sequência não-decrescente em $\mcal{M}^+(X, \mcal{F})$ que converge pontualmente $\mu$-q.t.p. para $f \in \mcal{M}^+(X, \mcal{F})$. Então
 
@@ -138,8 +134,7 @@ Seja $(X, \mcal{F}, \mu)$ um espaço de medida e $(f_n)_{n \in \bN}$ uma sequên
 \int f \, d\mu = \lim \int f_n \, d\mu.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Seja $N \in \mcal{F}$ tal que $\mu(N) = 0$ e $\lim f_n(x) = f(x)$, $\forall x \in N^c$.
 Assim, a sequência $(f_n \chi_{N^c})$ é uma sequência não-decrescente em $\mcal{M}^+(X, \mcal{F})$ que converge pontualmente para $f \chi_{N^c}$.
@@ -170,9 +165,8 @@ Desta forma, como $f = f \chi_N + f \chi_{N^c}$, concluímos que
 Seja $(X, \mcal{F}, \mu)$ um espaço de medida. Vimos que uma função $f: X \to \overline{\bR}$ é mensurável se, e somente se, $f^+$ e $f^-$ são mensuráveis, em que $f^+(x) = \max\{f(x), 0\}$ e $f^-(x) = \max\{-f(x), 0\}$.
 Além disso, vimos que $f = f^+ - f^-$ e $|f| = f^+ + f^-$. Assim, $f^+ = \frac{|f| + f}{2}$ e $f^- = \frac{|f| - f}{2}$. Note que $f^+$ e $f^-$ são não-negativas.
 
-:::{admonition} Definição 1 — Função integrável
+:::{definicao} 3.4 (Função integrável)
 :label: def-integrable-function
-:class: note
 
 Seja $(X, \mcal{F}, \mu)$ um espaço de medida e $f \in \mcal{M}(X, \mcal{F})$. Dizemos que $f$ é **integrável** se tanto $f^+$ quanto $f^-$ possuírem integrais finitas. Neste caso, definimos a integral de $f$ com respeito a $\mu$ por
 
@@ -198,9 +192,8 @@ Como cada termo é não-negativo, pelos resultados vistos anteriormente temos qu
 
 Agora, da finitude das integrais acima, obtemos $\int f^+ \, d\mu - \int f^- \, d\mu = \int f_1 \, d\mu - \int f_2 \, d\mu$.
 
-::::{admonition} Teorema 1
+::::{teorema} 3.2
 :label: thm-integrable-iff-abs-integrable
-:class: important
 
 Sejam $(X, \mcal{F}, \mu)$ um espaço de medida e $f \in \mcal{M}(X, \mcal{F})$. A função $f$ é integrável se, e somente se, $|f|$ é integrável. Neste caso, vale
 
@@ -210,8 +203,7 @@ Sejam $(X, \mcal{F}, \mu)$ um espaço de medida e $f \in \mcal{M}(X, \mcal{F})$.
 \left| \int f \, d\mu \right| \le \int |f| \, d\mu.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 ($\Rightarrow$) Se $f$ é integrável, então $f^+$ e $f^-$ possuem integral finita. Como $|f| = f^+ + f^-$, temos pela monotonicidade da integral para funções não-negativas que
 
@@ -249,14 +241,12 @@ Por fim, vemos que
 :::
 ::::
 
-::::{admonition} Corolário 4
+::::{corolario} 3.5
 :label: cor-integrable-domination
-:class: tip
 
 Sejam $f, g \in \mcal{M}(X, \mcal{F})$. Se $g$ é integrável e $|f| \le |g|$, então $f$ é integrável e $\int |f| \, d\mu \le \int |g| \, d\mu$.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Como $g$ é integrável, então $|g|$ é integrável. Assim, com $|f| \le |g|$, temos que
 
@@ -274,9 +264,8 @@ Logo $|f|$ é integrável e, portanto, $f$ é integrável.
 
 ### Linearidade da Integral em L¹
 
-::::{admonition} Proposição 1
+::::{proposicao} 3.4
 :label: prop-l1-linearity
-:class: important
 
 Sejam $(X, \mcal{F}, \mu)$ um espaço de medida, $f, g \in L^1(X, \mcal{F}, \mu)$ e $c \in \bR$. Então $cf$ e $f+g$ são integráveis e vale
 
@@ -286,8 +275,7 @@ Sejam $(X, \mcal{F}, \mu)$ um espaço de medida, $f, g \in L^1(X, \mcal{F}, \mu)
 \int cf \, d\mu = c \int f \, d\mu, \quad \int (f+g) \, d\mu = \int f \, d\mu + \int g \, d\mu.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Se $c = 0$, então $cf = 0$ e, portanto, $\int cf \, d\mu = 0 = 0 \int f \, d\mu$.
 Se $c > 0$:
@@ -338,7 +326,7 @@ Logo, $(cf)^+$ e $(cf)^-$ possuem integral finita e
 \end{align*}
 ```
 
-Partimos agora para a soma. Como $f, g$ são integráveis, então $|f|, |g|$ são integráveis. Como $|f+g| \le |f| + |g|$ e a integral de $|f| + |g|$ é finita, segue do corolário anterior ({ref}`cor-integrable-domination`) que $f+g$ é integrável.
+Partimos agora para a soma. Como $f, g$ são integráveis, então $|f|, |g|$ são integráveis. Como $|f+g| \le |f| + |g|$ e a integral de $|f| + |g|$ é finita, segue do [corolário anterior](#cor-integrable-domination) que $f+g$ é integrável.
 
 Por fim, temos que $f+g = (f^+ - f^-) + (g^+ - g^-) = (f^+ + g^+) - (f^- + g^-)$.
 Daí obtemos que $(f+g)^+ + f^- + g^- = (f+g)^- + f^+ + g^+$.
@@ -358,9 +346,8 @@ Como todas as funções são não-negativas, segue que
 
 ### O Teorema da Convergência Dominada
 
-::::{admonition} Teorema 2 — Convergência Dominada
+::::{teorema} 3.3 (Convergência Dominada)
 :label: thm-dominated-convergence
-:class: important
 
 Sejam $(X, \mcal{F}, \mu)$ um espaço de medida e $(f_n)$ uma sequência de funções em $L^1(X, \mcal{F}, \mu)$ que converge $\mu$-q.t.p. para uma função mensurável $f$. Se existir uma função integrável $g$ tal que $|f_n| \le g$ $\mu$-q.t.p., $\forall n \in \bN$, então $f$ é integrável e
 
@@ -370,13 +357,12 @@ Sejam $(X, \mcal{F}, \mu)$ um espaço de medida e $(f_n)$ uma sequência de fun�
 \int f \, d\mu = \lim_{n \to \infty} \int f_n \, d\mu.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Redefinindo $f_n, g$ e $f$ num conjunto de medida nula, podemos supor sem perda de generalidade que $f_n$ converge pontualmente para $f$ e $|f_n| \le g$, $\forall x \in X$ (ver Lista 3).
 
 Como $f_n$ converge para $f$ e $|f_n| \le g$, $\forall n \in \bN$, então $|f| \le g$. Assim, tanto $f_n$ quanto $f$ são integráveis, $\forall n \in \bN$.
-Para cada $n \in \bN$, temos que $g - f_n$ e $g + f_n$ são mensuráveis não-negativas. Pelo Lema de Fatou ({ref}`lemma-fatou`), temos que
+Para cada $n \in \bN$, temos que $g - f_n$ e $g + f_n$ são mensuráveis não-negativas. Pelo [Lema de Fatou](#lemma-fatou), temos que
 
 ```{math}
 :enumerated: false

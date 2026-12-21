@@ -1,6 +1,9 @@
 ---
 title: Construção dos Espaços Lᵖ
 short_title: Espaços Lᵖ
+downloads:
+  - id: page-espacos-lp-pdf
+    title: Baixar PDF desta página
 ---
 
 ## Construção dos Espaços $L^p$
@@ -26,9 +29,8 @@ Já provamos que $L(X, \mathcal{F}, \mu)$ é um espaço vetorial, já que se $f,
 
 ### Seminormas e Normas
 
-:::{admonition} Definição 1 — Seminorma
+:::{definicao} 4.1 (Seminorma)
 :label: def-seminorma
-:class: note
 
 Seja $E$ um espaço vetorial. Uma seminorma em $E$ é uma função $N: E \rightarrow \bR$,
 que associa cada elemento $x \in E$ a um número real $N(x)$ de modo a satisfazer as
@@ -53,9 +55,8 @@ Vejamos que $N$ é uma seminorma. Dado $f, g \in L(X, \mcal F, \mu)$ e $\lambda 
 
 ---
 
-:::{admonition} Definição 2 — Norma
+:::{definicao} 4.2 (Norma)
 :label: def-norma
-:class: note
 
 Seja $E$ um espaço vetorial. Uma norma em $E$ é uma função $N: E \rightarrow \bR$,
 que associa cada elemento $x \in E$ a um número real $N(x)$ de modo a satisfazer as
@@ -83,9 +84,8 @@ Note que $\sim$ é relação de equivalência, já que:
 - $f \sim g \implies g \sim f$, $\forall f, g \in L(X, \mathcal{F}, \mu)$
 - $f \sim g$ e $g \sim h \implies f \sim h$, $\forall f, g, h \in L(X, \mathcal{F}, \mu)$
 
-:::{admonition} Definição 3
+:::{definicao} 4.3
 :label: def-espaco-l1
-:class: note
 
 Seja $L^1(X, \mcal F, \mu) = L^1(X, \mu)$ o espaço quociente $L(X, \mathcal{F}, \mu) / \sim$,
 munida das operações de maneira usual:
@@ -102,14 +102,12 @@ Definimos $\|\cdot\|_1: L^1(X, \mu) \rightarrow \mathbb{R}$ por $\|[f]\|_1 = N(f
 Vejamos que está bem definida, isto é, se $[f_1] = [f_2]$, então $\|[f_1]\|_1 = \|[f_2]\|_1$.
 De fato, se $f_1 \sim f_2$, então $f_1 = f_2$ $\mu$-q.t.p., portanto, $|f_1| = |f_2|$ $\mu$-q.t.p. Assim, $\int |f_1| \, d\mu = \int |f_2| \, d\mu \implies \|[f_1]\|_1 = \|[f_2]\|_1$.
 
-::::{admonition} Teorema 1
+::::{teorema} 4.1
 :label: thm-l1-normado
-:class: important
 
 O espaço $(L^1(X, \mu), \|\cdot\|_1)$ é um espaço vetorial normado.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Da discussão anterior, resta apenas mostrar a propriedade $\|[f]\|_1 = 0 \implies [f] = [0]$.
 Se $\|[f]\|_1 = 0$, então $\int |f| \, d\mu = 0$, o que implica que $f=0$ $\mu$-q.t.p., ou seja, $f \sim 0$. Logo $[f] = [0]$.
@@ -120,9 +118,8 @@ Para facilitar a notação, embora o espaço $L^1(X, \mu)$ seja formado por clas
 
 ### Espaços $L^p(X, \mu)$, $1 \le p < +\infty$
 
-:::{admonition} Definição 4
+:::{definicao} 4.4
 :label: def-espaco-lp
-:class: note
 
 Seja $1 \le p < +\infty$. Definimos o espaço $L^p(X, \mu)$ como o conjunto das classes de equivalência de funções mensuráveis $f$ tais que $|f|^p \in L^1(X, \mu)$.
 :::
@@ -176,9 +173,8 @@ Assim, resta apenas mostrar a desigualdade triangular $\|f+g\|_p \le \|f\|_p + \
 
 ### As Desigualdades de Young, Hölder e Minkowski
 
-:::{admonition} Definição 5
+:::{definicao} 4.5
 :label: def-conjugado
-:class: note
 
 Seja $1 < p < +\infty$. Definimos o conjugado de $p$ como sendo $q$, isto é, o número $q \in (1, +\infty)$ que satisfaz
 
@@ -191,9 +187,8 @@ Seja $1 < p < +\infty$. Definimos o conjugado de $p$ como sendo $q$, isto é, o 
 Definimos o conjugado de $1$ como $+\infty$ e o de $+\infty$ como $1$.
 :::
 
-::::{admonition} Lema 1 — Desigualdade de Young
+::::{lema} 4.1 (Desigualdade de Young)
 :label: lemma-young
-:class: important
 
 Sejam $a, b \ge 0$ e $1 < p < +\infty$. Então
 
@@ -205,8 +200,7 @@ ab \le \frac{a^p}{p} + \frac{b^q}{q},
 
 em que $q$ é o conjugado de $p$.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Se $a = 0$ ou $b = 0$, a desigualdade é imediata. Suponhamos então $a > 0$ e $b > 0$.
 Como a função $\exp(x) = e^x$ é convexa, temos que $\exp((1-t)x + ty) \le (1-t)\exp(x) + t\exp(y)$, $\forall x, y \in \mathbb{R}$, $t \in [0,1]$.
@@ -222,9 +216,8 @@ Portanto, $ab \le \frac{a^p}{p} + \frac{b^q}{q}$.
 :::
 ::::
 
-::::{admonition} Teorema 2 — Desigualdade de Hölder
+::::{teorema} 4.2 (Desigualdade de Hölder)
 :label: thm-holder
-:class: important
 
 Sejam $1 < p < +\infty$ e $q$ tais que $\frac{1}{p} + \frac{1}{q} = 1$. Se $f \in L^p(X, \mu)$ e $g \in L^q(X, \mu)$, então $f \cdot g \in L^1(X, \mu)$ e
 
@@ -234,8 +227,7 @@ Sejam $1 < p < +\infty$ e $q$ tais que $\frac{1}{p} + \frac{1}{q} = 1$. Se $f \i
 \|f \cdot g\|_1 \le \|f\|_p \cdot \|g\|_q.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Se $\|f\|_p = 0$ ou $\|g\|_q = 0$, o resultado é imediato. Suponhamos então $\|f\|_p > 0$ e $\|g\|_q > 0$.
 Aplicando a desigualdade de Young para $a = \frac{|f(x)|}{\|f\|_p}$ e $b = \frac{|g(x)|}{\|g\|_q}$ para cada $x \in X$, obtemos:
@@ -266,9 +258,8 @@ Note que quando $p=2$, então $q=2$. Dessa forma, obtemos a **Desigualdade de Ca
 \left| \int fg \, d\mu \right| \le \int |fg| \, d\mu \le \|f\|_2 \cdot \|g\|_2 = \left( \int |f|^2 \, d\mu \right)^{\frac{1}{2}} \left( \int |g|^2 \, d\mu \right)^{\frac{1}{2}}.
 ```
 
-:::{admonition} Definição 6
+:::{definicao} 4.6
 :label: def-funcao-conjugada
-:class: note
 
 Seja $f \in L^p(X, \mu)$ não-nula, com $1 < p < +\infty$. Definimos a função conjugada de $f$ como
 
@@ -287,14 +278,12 @@ onde
 ```
 :::
 
-::::{admonition} Lema 2
+::::{lema} 4.2
 :label: lemma-funcao-conjugada
-:class: important
 
 Se $f \in L^p(X, \mu)$ é uma função não-nula, $1 < p < +\infty$, então $f^* \in L^q(X, \mu)$, em que $q$ é o conjugado de $p$, $\|f^*\|_q = 1$, e $\int f \cdot f^* \, d\mu = \|f\|_p$.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Vejamos inicialmente que $f^* \in L^q(X, \mu)$:
 
@@ -324,9 +313,8 @@ Agora, como $f \cdot \text{sgn}(f) = |f|$, temos que
 :::
 ::::
 
-::::{admonition} Teorema 3 — Desigualdade de Minkowski
+::::{teorema} 4.3 (Desigualdade de Minkowski)
 :label: thm-minkowski
-:class: important
 
 Sejam $1 \le p < +\infty$ e $f, g \in L^p(X, \mu)$. Então $f+g \in L^p(X, \mu)$ e
 
@@ -336,8 +324,7 @@ Sejam $1 \le p < +\infty$ e $f, g \in L^p(X, \mu)$. Então $f+g \in L^p(X, \mu)$
 \|f+g\|_p \le \|f\|_p + \|g\|_p.
 ```
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 O caso $p=1$ já foi feito. Suponhamos então $1 < p < +\infty$. Se $f+g = 0$ $\mu$-q.t.p., a desigualdade é satisfeita. Suponhamos então $\|f+g\|_p > 0$.
 Já vimos que $f+g \in L^p(X, \mu)$. Pelo Lema anterior e pela Desigualdade de Hölder, temos que:
@@ -358,9 +345,8 @@ pois $\|(f+g)^*\|_q = 1$.
 
 ### Lᵖ é um Espaço Normado
 
-:::{admonition} Teorema 4
+:::{teorema} 4.4
 :label: thm-lp-normado
-:class: important
 
 O espaço $L^p(X, \mu)$ é um espaço normado.
 :::

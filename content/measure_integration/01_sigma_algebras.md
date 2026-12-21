@@ -1,13 +1,15 @@
 ---
 title: σ-álgebras e Funções Mensuráveis
 short_title: σ-álgebras e Funções Mensuráveis
+downloads:
+  - id: page-sigma-algebras-pdf
+    title: Baixar PDF desta página
 ---
 
 ## σ-álgebras
 
-:::{admonition} Definição 1 — σ-álgebra
+:::{definicao} 1.1 (σ-álgebra)
 :label: def-sigma-algebra
-:class: note
 
 Seja $X$ um conjunto e $\mcal F$ uma família de subconjuntos de $X$. Dizemos que $\mcal F$
 é uma $\sigma$-álgebra se satisfizer as seguintes condições:
@@ -45,51 +47,69 @@ concluímos que:
 4. Suponha $X$ não-enumerável e seja $\mcal F = \set{A \subseteq X \st A \text{ é
    enumerável ou } A^C \text{ é enumerável}}$;
 5. (ex-sigma-algebra-5)=
-   Se $\seqn F i I$ é uma coleção de $\sigma$-álgebras de $X$, então
+   Se $(F_i)_{i \in I}$ é uma coleção de $\sigma$-álgebras de $X$, então
    $\mcal F = \mycap i I \mcal F_i$ é uma $\sigmaalg$.
 
-::::{admonition} Proposição 1 — Caracterização de σ-álgebra gerada
+::::{proposicao} 1.1 (Caracterização de σ-álgebra gerada)
 :label: prop-generated-sigma-algebra
-:class: important
 
-Seja $\mcal C$ uma coleção qualquer de subconjuntos de $X$. Então
-existe uma única $\sigma$-álgebra $\sigg{\mcal C}$ tal que:
+Dada uma coleção arbitrária $\mcal C$ de subconjuntos de $X$, existe uma única
+$\sigma$-álgebra $\sigg{\mcal C}$, chamada de $\sigma$-álgebra gerada por $\mcal C$,
+com as seguintes propriedades:
 
-1. $\mcal C \subseteq \siggmc C$;
-2. Se $\mcal F$ é uma $\sigma$-álgebra tal que $\mcal C \subseteq \mcal F$,
-  então $\siggmc C \subseteq \mcal F$.
+:::{div}
+:class: roman-list
 
-:::{admonition} Demonstração
-:class: dropdown
+1. (prop-generated-sigma-algebra-i)=
+   $\mcal C \subseteq \siggmc C$;
+2. (prop-generated-sigma-algebra-ii)=
+   toda $\sigma$-álgebra $\mcal F$ que contém $\mcal C$ também contém $\siggmc C$,
+   ou seja, $\mcal C \subseteq \mcal F \implies \siggmc C \subseteq \mcal F$.
+:::
 
-Considere $\Lambda = \set{\mcal F \st \mcal F \text{ é } \sigma \text{-álgebra e } \mcal C \subseteq  \mcal F}$. Note que $\Lambda \neq \emptyset$
-pois $\pset X \in \Lambda$. Defina
+:::{demonstracao}
+
+Seja $\Lambda$ a coleção de todas as $\sigma$-álgebras de $X$ que contêm $\mcal C$,
 
 ```{math}
 :enumerated: false
 
-\siggmc C \coloneq \mycap{\mcal F} \Lambda F.
+\Lambda = \set{\mcal F \st \mcal F \text{ é } \sigma \text{-álgebra e } \mcal C \subseteq  \mcal F}.
 ```
 
-Pelo [Exemplo 5](#ex-sigma-algebra-5) temos que $\siggmc C$ é uma $\sigma$-álgebra e como cada
-$\mcal F \in \Lambda$, temos que $\mcal C \subseteq \siggmc C$.
-Segue também direto da definição que se $\mcal F$ é uma $\sigmaalg$ com
-$\mcal C \subseteq \mcal F$, então $\mcal F \in \Lambda$ e, portanto, $\siggmc C \subseteq
-\mcal F$. A unicidade segue novamente de (ii).
+Essa coleção não é vazia, já que $\pset X \in \Lambda$. Considere
+
+```{math}
+:enumerated: false
+
+\sigma \coloneq \mycap{\mcal F} \Lambda F,
+```
+vejamos que ela é a $\sigma$-álgebra gerada por $\mcal C$.
+
+Pelo [Exemplo 5](#ex-sigma-algebra-5), toda interseção de $\sigma$-álgebras também é uma
+$\sigma$-álgebra, logo $\sigma$ está bem definida como tal. Como cada $\mcal F \in \Lambda$
+contém $\mcal C$, a interseção também contém $\mcal C$, o que garante a propriedade [(i)](#prop-generated-sigma-algebra-i).
+
+Para a propriedade [(ii)](#prop-generated-sigma-algebra-ii), observe que se $\mcal F$ é qualquer $\sigma$-álgebra com $\mcal C \subseteq \mcal F$,
+então, pela própria definição de $\Lambda$, temos $\mcal F \in \Lambda$. Sendo $\sigma$ a
+interseção de todos os elementos de $\Lambda$, segue imediatamente que $\sigma \subseteq \mcal F$. Assim, $\sigma$ satisfaz as propriedades de $\sigma$-álgebra gerada.
+
+A unicidade é consequência direta da propriedade [(ii)](#prop-generated-sigma-algebra-ii): se
+$\mcal D$ fosse outra $\sigma$-álgebra satisfazendo [(i)](#prop-generated-sigma-algebra-i) e [(ii)](#prop-generated-sigma-algebra-ii); aplicando [(ii)](#prop-generated-sigma-algebra-ii) em
+ambas as direções tem-se $\sigma \subseteq \mcal D$ e $\mcal D \subseteq \sigma$,
+donde $\mcal D = \sigma$.
 :::
 ::::
 
-:::{admonition} Corolário 1
+:::{corolario} 1.1
 :label: cor-sigma-algebra-monotone
-:class: tip
 
 Sejam $\mcal C$ e $\mcal D$ coleções de subconjuntos tais que $\mcal C \subseteq \siggmc D$.
 Então $\siggmc C \subseteq \siggmc D$.
 :::
 
-:::{admonition} Definição 2 — Álgebra de Borel
+:::{definicao} 1.2 (Álgebra de Borel)
 :label: def-borel-algebra
-:class: note
 
 Seja $(X, \tau)$ um espaço topológico. A *álgebra de Borel* de $(X,\tau)$ é
 a $\sigmaalg$ gerada por $\tau$, $\sigg \tau$ e é indicada por $\borel{X, \tau}$.
@@ -102,30 +122,29 @@ de conjuntos fechados, dizemos que $A$ é um $F_\sigma$.
 Por simplicidade, adotaremos a convenção de que, para $\bR$ com a topologia usual,
 a álgebra de Borel é simplesmente $\borelR$.
 
-::::{admonition} Proposição 2 — Caracterização da σ-álgebra de Borel na reta
+::::{proposicao} 1.2 (Caracterização da σ-álgebra de Borel na reta)
 :label: prop-borel-characterization
-:class: important
 
 $\borelR$ é gerada por cada uma das coleções:
 
 :::{div}
 :class: roman-list
 
-1. Intervalos abertos limitados: $\mcal E_1 = \set{(a, b) \st a<b}$;
-2. Intervalos fechados limitados: $\mcal E_2 = \set{[a, b] \st a<b}$;
-3. Intervalos limitados meio-abertos: $\mcal E_3 = \set{(a, b] \st a<b}$
-   ou $\mcal E_4 = \set{[a, b)\st a< b}$;
-4. Raios abertos: $\mcal E_5 = \set{(a, +\infty)\st a \in \bR}$
-   ou $\mcal E_6 = \set{(-\infty, a)\st a \in \bR}$;
-5. Raios fechados: $\mcal E_7 = \set{[a, +\infty)\st a \in \bR}$
-   ou $\mcal E_8 = \set{(-\infty, a]\st a \in \bR}$.
+1. (prop-borel-characterization-i)=
+   Intervalos abertos limitados: $\mcal E_1 = \bigl\{(a, b) \st a<b\bigr\}$;
+2. Intervalos fechados limitados: $\mcal E_2 = \bigl\{[a, b] \st a<b\bigr\}$;
+3. Intervalos limitados meio-abertos: $\mcal E_3 = \bigl\{(a, b] \st a<b\bigr\}$
+   ou $\mcal E_4 = \bigl\{[a, b)\st a< b\bigr\}$;
+4. Raios abertos: $\mcal E_5 = \bigl\{(a, +\infty)\st a \in \bR\bigr\}$
+   ou $\mcal E_6 = \bigl\{(-\infty, a)\st a \in \bR\bigr\}$;
+5. Raios fechados: $\mcal E_7 = \bigl\{[a, +\infty)\st a \in \bR\bigr\}$
+   ou $\mcal E_8 = \bigl\{(-\infty, a]\st a \in \bR\bigr\}$.
 :::
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
-**Demonstração do item (i):** Note que $\mcal E_1 \subseteq \tau \subseteq \borelR$,
-da Proposição 1 ({ref}`prop-generated-sigma-algebra`),
+**Demonstração do item [(i)](#prop-borel-characterization-i):** Note que $\mcal E_1 \subseteq \tau \subseteq \borelR$,
+da [Proposição 1.1](#prop-generated-sigma-algebra),
 temos $\siggmc {E_1} \subseteq \borelR$. Por outro lado, temos que todo aberto pode
 ser escrito como união enumerável de elementos de $\mcal E_1$. Logo,
 $\tau \subseteq \siggmc{E_1}$, e novamente da proposição citada anteriormente,
@@ -137,9 +156,8 @@ A demonstração dos demais itens é análoga.
 
 ## Funções Mensuráveis
 
-:::{admonition} Definição 3 — Funções mensuráveis
+:::{definicao} 1.3 (Funções mensuráveis)
 :label: def-measurable-function
-:class: note
 
 Seja $(X, \mcal F)$ um espaço mensurável. Uma função $f: X \rightarrow \bR$ é
 dita *mensurável* se para cada $\alpha \in \bR$, vale que
@@ -151,9 +169,8 @@ dita *mensurável* se para cada $\alpha \in \bR$, vale que
 ```
 :::
 
-::::{admonition} Lema 1 — Caracterização de funções mensuráveis
+::::{lema} 1.1 (Caracterização de funções mensuráveis)
 :label: lemma-measurable-characterization
-:class: important
 
 As seguintes afirmações são equivalentes para uma função $f:X\rightarrow \bR$:
 
@@ -166,14 +183,13 @@ As seguintes afirmações são equivalentes para uma função $f:X\rightarrow \b
 4. $D_\alpha = \set{x \in X \st f(x) < \alpha} \in \mcal F, \forall \alpha \in \mbb R$.
 :::
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Como $B_\alpha = A_\alpha^C$ e $D_\alpha = C_\alpha^C$,
 temos $(a) \Leftrightarrow (b)$ e $(c) \Leftrightarrow (d)$, visto que $\mcal F$
 é $\sigmaalg$.
 
-**($(a) \myimplies (c)$)** Suponhamos que para todo $\alpha \in \bR$
+**$\bigl((a) \myimplies (c)\bigr)$** Suponhamos que para todo $\alpha \in \bR$
 temos $A_\alpha \in \mcal F$. Dado $x \in C_\alpha$,
 então
 
@@ -189,13 +205,13 @@ isto é, $x \in \mycap n \bN A_{\alpha - 1/n}$. Similarmente, se $x \in \mycap n
 $f(x) \ge \alpha$, isto é, $x \in C_\alpha$. Desse modo, segue que
 $C_\alpha = \mycap n \bN A_{\alpha - 1/n} \in \mcal F$.
 
-**($(c) \myimplies (a)$)** Semelhante à construção anterior, já que $A_\alpha = \mycup
+**$\bigl((c) \myimplies (a)\bigr)$** Semelhante à construção anterior, já que $A_\alpha = \mycup
 n \bN C_{\alpha + 1/n}$, concluímos que $A_\alpha$ está na $\sigmaalg$.
 :::
 ::::
 
 Logo, para $f: X \rightarrow \bR$ ser mensurável, basta satisfazer uma (e consequentemente
-todas) das afirmações do Lema 1 ({ref}`lemma-measurable-characterization`).
+todas) das afirmações do [Lema 1.1](#lemma-measurable-characterization).
 
 **Exemplos de funções mensuráveis:**
 
@@ -204,9 +220,8 @@ todas) das afirmações do Lema 1 ({ref}`lemma-measurable-characterization`).
 3. Seja $f:(\bR, \borelR) \rightarrow \bR$ uma função contínua. Então
    $f$ é mensurável.
 
-:::{admonition} Proposição 3
+:::{proposicao} 1.3
 :label: prop-measurable-algebra
-:class: important
 
 Sejam $(X, \mcal F)$ um espaço mensurável e considere $f, g: X \rightarrow \bR$
 funções mensuráveis e $c \in \bR$. Então as funções
@@ -245,9 +260,8 @@ portanto,
 \fminus f(x) = \frac{|f(x)| - f(x)}{2}.
 ```
 
-:::{admonition} Corolário 2
+:::{corolario} 1.2
 :label: cor-measurable-parts
-:class: tip
 
 Uma função $f: X \rightarrow \bR$ é mensurável se, e somente se, $f^+$ e $f^-$ são mensuráveis.
 :::

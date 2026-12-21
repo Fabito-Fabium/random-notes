@@ -1,15 +1,17 @@
 ---
 title: A Reta Estendida
 short_title: Reta Estendida
+downloads:
+  - id: page-reta-estendida-pdf
+    title: Baixar PDF desta página
 ---
 
 ## A Reta Estendida
 
 No que se segue, será conveniente a utilização de $+\infty$ e $-\infty$ como valores que possam ser assumidos por funções.
 
-:::{admonition} Definição 1 — Reta estendida
+:::{definicao} 1.4 (Reta estendida)
 :label: def-extended-line
-:class: note
 
 A coleção
 
@@ -45,7 +47,7 @@ E_1 = E \cup \{+\infty\},\quad E_2 = E \cup \{-\infty\},\quad E_3 = E \cup \{+\i
 Assim, $\mcal{B}(\xbR) = \{E, E_1, E_2, E_3 \; ; \; E \in \borelR\}$ é uma $\sigma$-álgebra
 e é chamada de álgebra de Borel estendida.
 
-:::{admonition} Definição 2 — Funções mensuráveis na reta estendida
+:::{definicao} 1.5 (Funções mensuráveis na reta estendida)
 :label: def-extended-measurable
 
 Dizemos que $f:(X,\mcal{F}) \rightarrow \xbR$ é mensurável se $\set{x \in X \st f(x) > \alpha} \in \mcal F$, $\forall \alpha \in \bR$.
@@ -66,7 +68,7 @@ Note que se $f \in \mcal{M}(X,\mcal{F})$, então
 \set{x \in X \st f(x) = -\infty} = \left[\bigcup_{n=1}^{+\infty} \set{x \in X \st f(x) > -n}\right]^C \in \mcal{F}
 ```
 
-::::{admonition} Lema 1
+::::{lema} 1.2
 :label: lemma-extended-measurable
 
 Uma função $f: (X,\mcal{F}) \rightarrow \xbR$ é mensurável se, e somente se, os conjuntos $A = \set{x \in X \st f(x) = +\infty}$ e $B = \set{x \in X \st f(x) = -\infty}$ pertencem à $\mcal{F}$ e a função $f_1: (X,\mcal{F}) \rightarrow \bR$ definida por
@@ -79,8 +81,7 @@ f_1(x) = \begin{cases} f(x), & x \in (A \cup B)^C \\ 0, & x \in A \cup B \end{ca
 
 é mensurável.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 ($\Rightarrow$) Pela observação acima, basta verificar se $f_1$ é mensurável. Seja $\alpha \in \bR$.
 Se $\alpha \ge 0$,
@@ -121,7 +122,7 @@ Portanto $f$ é mensurável.
 :::
 ::::
 
-:::{admonition} Corolário 1
+:::{corolario} 1.3
 :label: cor-extended-closure
 
 Se $f \in \mcal{M}(X,\mcal{F})$, então $cf, f^2, |f|, f^+, f^- \in \mcal{M}(X,\mcal{F})$.
@@ -145,7 +146,7 @@ Neste caso, definimos $f+g: (X,\mcal{F}) \rightarrow \xbR$ como
 
 Semelhante ao lema anterior, segue que $f+g \in \mcal{M}(X,\mcal{F})$.
 
-::::{admonition} Lema 2
+::::{lema} 1.3
 :label: lemma-extended-sup-inf
 
 Seja $(f_n)_{n \in \bN}$ uma sequência em $\mcal{M}(X,\mcal{F})$ e defina as funções
@@ -158,8 +159,7 @@ f_*(x) = \inf_n f_n(x), \quad f^*(x) = \sup_n f_n(x), \quad \liminf f_n(x), \qua
 
 Então $\inf f_n, \sup f_n, \liminf f_n, \limsup f_n \in \mcal{M}(X,\mcal{F})$.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Dado $\alpha \in \bR$, temos que
 
@@ -188,14 +188,13 @@ e portanto, $\liminf f_n \in \mcal{M}(X,\mcal{F})$. Similarmente, $\limsup f_n \
 :::
 ::::
 
-::::{admonition} Corolário 2
+::::{corolario} 1.4
 :label: cor-extended-pointwise-limit
 
 Se $(f_n)$ é uma sequência em $\mcal{M}(X,\mcal{F})$ que converge pontualmente para $f:X \rightarrow \xbR$,
 então $f \in \mcal{M}(X,\mcal{F})$.
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Neste caso, $f(x) = \lim f_n(x) = \liminf f_n(x)$.
 :::
@@ -215,9 +214,8 @@ concluímos que $f_n \cdot g_m$ é mensurável, $\forall n, m \in \bN$. Além di
 Assim, para cada $m \in \bN$ fixado, temos que $f(x)g_m(x) = \lim\limits_{n \rightarrow \infty} f_n(x)g_m(x)$, portanto, $f \cdot g_m \in \mcal{M}(X,\mcal{F})$.
 Como $f(x)g(x) = \lim\limits_{m \rightarrow \infty} f(x)g_m(x)$, concluímos que $f \cdot g \in \mcal{M}(X,\mcal{F})$.
 
-::::{admonition} Teorema 1 — Aproximação por funções simples
+::::{teorema} 1.1 (Aproximação por funções simples)
 :label: thm-simple-approximation
-:class: important
 
 Seja $f$ uma função não negativa em $\mcal{M}(X,\mcal{F})$. Existe uma sequência $(\varphi_n)_{n \in \bN}$ em $\mcal{M}(X,\mcal{F})$ tal que:
 
@@ -229,8 +227,7 @@ Seja $f$ uma função não negativa em $\mcal{M}(X,\mcal{F})$. Existe uma sequê
 3. cada $\varphi_n(x)$ assume apenas um número finito de valores (função simples).
 :::
 
-:::{admonition} Demonstração
-:class: dropdown
+:::{demonstracao}
 
 Fixemos $n \in \bN$ e vamos construir $\varphi_n$. Para cada $k \in \{0, 1, \dots, n2^n - 1\}$, considere o conjunto
 
