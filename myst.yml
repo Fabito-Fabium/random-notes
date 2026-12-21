@@ -14,7 +14,7 @@ project:
   exports:
     - id: book-pdf
       format: pdf
-      template: plain_latex_book
+      template: latex-templates/plain_latex_book
       output: exports/course-notes.pdf
       articles:
         - file: content/measure_integration/index.md
@@ -50,73 +50,73 @@ project:
     # vira seu próprio PDF em vez de um PDF por seção.
     - id: page-overview-grupo1-pdf
       format: pdf
-      template: plain_latex
+      template: latex-templates/plain_latex
       output: exports/pages/overview-grupo1.pdf
       articles:
         - file: content/measure_integration/overview_grupo1.md
     - id: page-sigma-algebras-pdf
       format: pdf
-      template: plain_latex
+      template: latex-templates/plain_latex
       output: exports/pages/01-sigma-algebras.pdf
       articles:
         - file: content/measure_integration/01_sigma_algebras.md
     - id: page-reta-estendida-pdf
       format: pdf
-      template: plain_latex
+      template: latex-templates/plain_latex
       output: exports/pages/02-reta-estendida.pdf
       articles:
         - file: content/measure_integration/02_reta_estendida.md
     - id: page-overview-grupo2-pdf
       format: pdf
-      template: plain_latex
+      template: latex-templates/plain_latex
       output: exports/pages/overview-grupo2.pdf
       articles:
         - file: content/measure_integration/overview_grupo2.md
     - id: page-medidas-pdf
       format: pdf
-      template: plain_latex
+      template: latex-templates/plain_latex
       output: exports/pages/03-medidas.pdf
       articles:
         - file: content/measure_integration/03_medidas.md
     - id: page-medida-lebesgue-pdf
       format: pdf
-      template: plain_latex
+      template: latex-templates/plain_latex
       output: exports/pages/04-medida-lebesgue.pdf
       articles:
         - file: content/measure_integration/04_medida_lebesgue.md
     - id: page-overview-grupo3-pdf
       format: pdf
-      template: plain_latex
+      template: latex-templates/plain_latex
       output: exports/pages/overview-grupo3.pdf
       articles:
         - file: content/measure_integration/overview_grupo3.md
     - id: page-integracao-pdf
       format: pdf
-      template: plain_latex
+      template: latex-templates/plain_latex
       output: exports/pages/05-integracao.pdf
       articles:
         - file: content/measure_integration/05_integracao.md
     - id: page-funcoes-integraveis-pdf
       format: pdf
-      template: plain_latex
+      template: latex-templates/plain_latex
       output: exports/pages/06-funcoes-integraveis.pdf
       articles:
         - file: content/measure_integration/06_funcoes_integraveis.md
     - id: page-aplicacoes-convergencia-dominada-pdf
       format: pdf
-      template: plain_latex
+      template: latex-templates/plain_latex
       output: exports/pages/07-aplicacoes-convergencia-dominada.pdf
       articles:
         - file: content/measure_integration/07_aplicacoes_convergencia_dominada.md
     - id: page-overview-grupo4-pdf
       format: pdf
-      template: plain_latex
+      template: latex-templates/plain_latex
       output: exports/pages/overview-grupo4.pdf
       articles:
         - file: content/measure_integration/overview_grupo4.md
     - id: page-espacos-lp-pdf
       format: pdf
-      template: plain_latex
+      template: latex-templates/plain_latex
       output: exports/pages/08-espacos-lp.pdf
       articles:
         - file: content/measure_integration/08_espacos_lp.md

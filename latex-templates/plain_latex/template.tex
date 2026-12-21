@@ -1,0 +1,69 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{hyperref}
+\usepackage{datetime}
+\usepackage{graphicx}
+\usepackage{natbib}
+\bibliographystyle{abbrvnat}
+
+% Allow literal Greek letters (used in titles/headings outside math mode,
+% e.g. "σ-álgebra") to typeset correctly: the title/heading font lacks these
+% glyphs, so redirect them into math mode automatically instead.
+\usepackage{newunicodechar}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+
+[-IMPORTS-]
+
+% Admonitions compile to nested \begin{framed}...\end{framed} blocks (e.g. a
+% "Demonstração" dropdown nested inside its parent Lema/Proposição/Teorema),
+% but the `framed` package does not support nesting or content that crosses a
+% page boundary — when it hits that, TeX runs away producing thousands of
+% near-empty pages until it exhausts its input stack. `mdframed` supports
+% both; redirect the existing \begin{framed}/\end{framed} calls to it without
+% having to change how content is generated.
+\usepackage{mdframed}
+\surroundwithmdframed{framed}
+
+% colors for hyperlinks
+\hypersetup{colorlinks=true, allcolors=blue}
+
+[# if options.logo #]
+\newcommand{\logo}{
+  \href{https://curvenote.com}{\includegraphics[width=2cm]{curvenote.png}}
+}
+[# endif #]
+
+\title{[-doc.title-]}
+
+\author{[-doc.authors|join(" \\and ", "name")-]}
+
+\newdate{articleDate}{[-doc.date.day-]}{[-doc.date.month-]}{[-doc.date.year-]}
+\date{\displaydate{articleDate}}
+
+\begin{document}
+\maketitle
+[# if parts.abstract #]\begin{abstract}[-parts.abstract-]\end{abstract}[# endif #]
+[# if options.logo #]
+\begin{center}\logo\end{center}
+[# endif #]
+
+[# if options.link #]
+% Optional footnote with a link back to the online version of your article
+\newcommand{\documentnote}[1]{{%
+  \let\thempfn\relax% Remove footnote number printing mechanism
+  \footnotetext[0]{\emph{#1}}% Print footnote text
+}}
+\documentnote{Available online at:\\ \href{[-options.link-]}{[-options.link-]}}
+[# endif #]
+
+[-CONTENT-]
+
+
+[# if doc.bibliography #]
+\bibliography{[- doc.bibliography | join(", ") -]}
+[# endif #]
+\end{document}
