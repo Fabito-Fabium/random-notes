@@ -1,4 +1,4 @@
-# Bibliography
+# Referências
 
 ```{bibliography}
 ```
