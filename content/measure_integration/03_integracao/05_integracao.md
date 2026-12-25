@@ -1,9 +1,6 @@
 ---
 title: Integração de Funções Mensuráveis Não-Negativas
 short_title: Integração
-downloads:
-  - id: page-integracao-pdf
-    title: Baixar PDF desta página
 ---
 
 ## Integração

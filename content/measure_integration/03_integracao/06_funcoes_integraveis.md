@@ -1,9 +1,6 @@
 ---
 title: Funções Integráveis
 short_title: Funções Integráveis
-downloads:
-  - id: page-funcoes-integraveis-pdf
-    title: Baixar PDF desta página
 ---
 
 ## Consequências do Teorema da Convergência Monótona

@@ -1,15 +1,12 @@
 ---
 title: Integração em Espaços de Medida
 short_title: Visão Geral
-downloads:
-  - id: page-overview-grupo3-pdf
-    title: Baixar PDF desta página
 ---
 
 Esta seção constrói a integral em um espaço de medida abstrato, partindo de funções
 simples até o Teorema da Convergência Dominada e suas aplicações.
 
-## O Que Você Vai Encontrar Aqui
+## Conteúdo
 
 - **[Integração](05_integracao.md)** — integral de funções simples, integral de
   funções mensuráveis não-negativas e o Teorema da Convergência Monótona.

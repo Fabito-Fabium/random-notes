@@ -1,9 +1,6 @@
 ---
 title: σ-álgebras e Funções Mensuráveis
 short_title: σ-álgebras e Funções Mensuráveis
-downloads:
-  - id: page-sigma-algebras-pdf
-    title: Baixar PDF desta página
 ---
 
 ## σ-álgebras
@@ -12,40 +9,40 @@ downloads:
 :label: def-sigma-algebra
 
 Seja $X$ um conjunto e $\mcal F$ uma família de subconjuntos de $X$. Dizemos que $\mcal F$
-é uma $\sigma$-álgebra se satisfizer as seguintes condições:
+é uma **$\sigma$-álgebra** se satisfizer as seguintes condições:
 
 1. $\emptyset \in \mcal F$ e $X \in \mcal F$;
 2. (cond-sigma-algebra-2)=
-   Se $A \in \mcal F$, então $A^C \coloneq X\setminus A \in \mcal F$;
+   Se $A \in \mcal F$, então $A^c \coloneq X\setminus A \in \mcal F$;
 3. (cond-sigma-algebra-3)=
    Se $\{A_n\}$ é uma sequência de subconjuntos de $X$ com $A_n \in \mcal F$,
    $\forall n \in \mbb N$, então $\bigcup\limits_{n \in \mbb N} A_n \in \mcal F$.
 :::
 
-Chamamos de *Espaço Mensurável* o par $(X,\mcal F)$.
+Chamamos de **Espaço Mensurável** o par $(X,\mcal F)$.
 As condições [2](#cond-sigma-algebra-2) e [3](#cond-sigma-algebra-3) implicam que toda $\sigma$-álgebra também é fechada para interseções
 enumeráveis.
 
 De fato, seja $\{A_n\}$ uma sequência de conjuntos com $A_n \in \mcal F$,
 $\forall n \in \mbb N$. Vejamos que $\bigcap A_n \in \mcal F$.
-Por [2](#cond-sigma-algebra-2), temos que $A_n^C \in \mcal F$, $\forall n \in \mbb N$ e, por [3](#cond-sigma-algebra-3),
-obtemos que $\bigcup_{n \in \mbb N} A_n^C \in \mcal F$. Agora novamente por [2](#cond-sigma-algebra-2),
+Por [2](#cond-sigma-algebra-2), temos que $A_n^c \in \mcal F$, $\forall n \in \mbb N$ e, por [3](#cond-sigma-algebra-3),
+obtemos que $\bigcup_{n \in \mbb N} A_n^c \in \mcal F$. Agora novamente por [2](#cond-sigma-algebra-2),
 concluímos que:
 
 ```{math}
 :enumerated: false
 
-\left(\bigcup\limits_{n \in \mbb N} A_n^C\right)^C = \bigcap_{n \in \mbb N} A_n \in \mcal F.
+\left(\bigcup\limits_{n \in \mbb N} A_n^c\right)^c = \bigcap_{n \in \mbb N} A_n \in \mcal F.
 ```
 
 **Exemplos de $\sigma$-álgebra:**
 
 1. $\mcal F= \{\emptyset, X\}$;
 2. $\mcal F = \mcal P(X) = \{A \; ; \; A\subseteq X\}$;
-3. Dado $A \subseteq X$, $\mcal F = \{\emptyset, A, A^C, X\}$ é uma
+3. Dado $A \subseteq X$, $\mcal F = \{\emptyset, A, A^c, X\}$ é uma
    $\sigma$-álgebra;
 4. Suponha $X$ não-enumerável e seja $\mcal F = \set{A \subseteq X \st A \text{ é
-   enumerável ou } A^C \text{ é enumerável}}$;
+   enumerável ou } A^c \text{ é enumerável}}$;
 5. (ex-sigma-algebra-5)=
    Se $(F_i)_{i \in I}$ é uma coleção de $\sigma$-álgebras de $X$, então
    $\mcal F = \mycap i I \mcal F_i$ é uma $\sigmaalg$.
@@ -111,7 +108,7 @@ Então $\siggmc C \subseteq \siggmc D$.
 :::{definicao} 1.2 (Álgebra de Borel)
 :label: def-borel-algebra
 
-Seja $(X, \tau)$ um espaço topológico. A *álgebra de Borel* de $(X,\tau)$ é
+Seja $(X, \tau)$ um espaço topológico. A **álgebra de Borel** de $(X,\tau)$ é
 a $\sigmaalg$ gerada por $\tau$, $\sigg \tau$ e é indicada por $\borel{X, \tau}$.
 :::
 
@@ -160,7 +157,7 @@ A demonstração dos demais itens é análoga.
 :label: def-measurable-function
 
 Seja $(X, \mcal F)$ um espaço mensurável. Uma função $f: X \rightarrow \bR$ é
-dita *mensurável* se para cada $\alpha \in \bR$, vale que
+dita **mensurável** se para cada $\alpha \in \bR$, vale que
 
 ```{math}
 :enumerated: false
@@ -185,7 +182,7 @@ As seguintes afirmações são equivalentes para uma função $f:X\rightarrow \b
 
 :::{demonstracao}
 
-Como $B_\alpha = A_\alpha^C$ e $D_\alpha = C_\alpha^C$,
+Como $B_\alpha = A_\alpha^c$ e $D_\alpha = C_\alpha^c$,
 temos $(a) \Leftrightarrow (b)$ e $(c) \Leftrightarrow (d)$, visto que $\mcal F$
 é $\sigmaalg$.
 
@@ -265,3 +262,17 @@ portanto,
 
 Uma função $f: X \rightarrow \bR$ é mensurável se, e somente se, $f^+$ e $f^-$ são mensuráveis.
 :::
+
+### Funções a Valores Complexos
+
+Podemos estender de maneira natural o estudo de funções mensuráveis em $(X,\mcal{F})$ para funções do tipo $f: X \rightarrow \mbb C$.
+Para isso, basta usar o fato que existem únicas funções $f_1, f_2: X \rightarrow \bR$ tais que $f(x) = f_1(x) + i f_2(x)$, onde $f_1(x) = \text{Re } f(x)$, $f_2(x) = \text{Im } f(x)$.
+Assim, dizemos que $f$ é mensurável se, e somente se, $f_1$ e $f_2$ são mensuráveis.
+Com isso, prova-se que a soma, o produto e limite de funções que assumem valores complexos mensuráveis também são mensuráveis.
+
+### Funções entre Espaços Mensuráveis
+
+Embora trabalharemos apenas com funções que assumem valores reais (ou complexos), podemos definir o conceito de mensurabilidade de uma função $f: (X,\mcal{F}) \rightarrow (Y,\mcal{G})$ em que $(X,\mcal{F})$ e $(Y,\mcal{G})$ são espaços mensuráveis.
+
+Dizemos que $f: (X,\mcal{F}) \rightarrow (Y,\mcal{G})$ é **mensurável** se $f^{-1}(E) \in \mcal{F}$, para todo $E \in \mcal{G}$.
+Prova-se que esta definição está de acordo com a que vimos anteriormente ao tomar $(Y,\mcal{G}) = (\bR, \borelR)$.
