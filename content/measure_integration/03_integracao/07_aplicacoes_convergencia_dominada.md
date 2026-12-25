@@ -1,9 +1,6 @@
 ---
 title: Aplicações do Teorema da Convergência Dominada
 short_title: Convergência Dominada — Aplicações
-downloads:
-  - id: page-aplicacoes-convergencia-dominada-pdf
-    title: Baixar PDF desta página
 ---
 
 ## Aplicações do Teorema da Convergência Dominada
@@ -192,7 +189,7 @@ Definimos
 \underline{\int_a^b} f(x) \, dx = \sup_P s(f,P) \quad \text{e} \quad \overline{\int_a^b} f(x) \, dx = \inf_P S(f,P).
 ```
 
-Dizemos que $f$ é Riemann integrável se $\underline{\int_a^b} f(x) \, dx = \overline{\int_a^b} f(x) \, dx$.
+Dizemos que $f$ é **Riemann integrável** se $\underline{\int_a^b} f(x) \, dx = \overline{\int_a^b} f(x) \, dx$.
 
 Seja $(\mathbb{R}, \mathcal{M}, m)$ o espaço de medida de Lebesgue.
 

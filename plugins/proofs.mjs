@@ -21,6 +21,10 @@ function proofDirective(name, kindLabel, cssClass) {
         type: String,
         doc: 'Label para referência cruzada, ex.: def-sigma-algebra.',
       },
+      destaque: {
+        type: Boolean,
+        doc: 'Dá um destaque visual extra ao bloco (borda/brilho), para resultados especialmente importantes.',
+      },
     },
     body: {
       type: 'myst',
@@ -28,16 +32,35 @@ function proofDirective(name, kindLabel, cssClass) {
     },
     run(data) {
       const titleChildren = [{ type: 'text', value: `${kindLabel} ` }, ...(data.arg ?? [])];
+      const classes = data.options?.destaque ? `${cssClass} destaque` : cssClass;
+      const bodyChildren = [{ type: 'admonitionTitle', children: titleChildren }];
+      // O renderer de admonition do book-theme ignora identifier/html_id do
+      // próprio bloco, então um link com #label nunca rolaria até aqui sem
+      // este div-âncora invisível (ver styles.css, .proof-anchor). Precisa
+      // ser 'div' (não 'paragraph'): no bundle do tema, o renderer de
+      // paragraph ignora o campo `class` do próprio nó (só usa a className
+      // externa), enquanto o de div combina os dois — por isso a classe
+      // nunca chegava ao DOM e o bloco invisível virava um parágrafo vazio
+      // visível, abrindo um espaço entre o título e o conteúdo.
+      if (data.options?.label) {
+        bodyChildren.push({
+          type: 'div',
+          identifier: data.options.label,
+          html_id: data.options.label,
+          class: 'proof-anchor',
+          children: [{ type: 'text', value: '​' }],
+        });
+      }
+      bodyChildren.push(...(data.body ?? []));
       const node = {
         type: 'admonition',
-        class: cssClass,
+        class: classes,
         icon: false,
-        children: [{ type: 'admonitionTitle', children: titleChildren }, ...(data.body ?? [])],
+        children: bodyChildren,
       };
-      if (data.options?.label) {
-        node.label = data.options.label;
-        node.identifier = data.options.label;
-      }
+      // Observação: o identifier/html_id do próprio bloco fica só no
+      // parágrafo-âncora acima (não aqui), senão o identifier duplicado
+      // nos dois nós faz o build descartar um deles como conflito.
       return [node];
     },
   };

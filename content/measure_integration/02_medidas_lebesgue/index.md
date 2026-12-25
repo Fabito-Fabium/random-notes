@@ -1,15 +1,12 @@
 ---
 title: Medidas e a Medida de Lebesgue
 short_title: Visão Geral
-downloads:
-  - id: page-overview-grupo2-pdf
-    title: Baixar PDF desta página
 ---
 
 Esta seção introduz o conceito de medida e constrói, a partir da medida exterior,
 a medida de Lebesgue na reta.
 
-## O Que Você Vai Encontrar Aqui
+## Conteúdo
 
 - **[Medidas](03_medidas.md)** — definição de medida e espaço de medida, propriedades
   básicas (aditividade finita, monotonicidade, excisão, subaditividade enumerável),

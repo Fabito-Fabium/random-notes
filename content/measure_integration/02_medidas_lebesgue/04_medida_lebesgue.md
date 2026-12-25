@@ -1,9 +1,6 @@
 ---
 title: A Medida de Lebesgue em ℝ
 short_title: Medida de Lebesgue
-downloads:
-  - id: page-medida-lebesgue-pdf
-    title: Baixar PDF desta página
 ---
 
 Nosso objetivo será construir uma medida $m$ em $\bR$ que satisfaz as seguintes propriedades:
@@ -43,7 +40,7 @@ Segue imediatamente da definição que $m^*(A) \ge 0, \forall A \in \pset{\bR}$,
 ```{math}
 :enumerated: false
 
-I_k := \left(c_k - \frac{\epsilon}{2^{k+1}}, c_k + \frac{\epsilon}{2^{k+1}}\right).
+I_k \coloneq \left(c_k - \frac{\epsilon}{2^{k+1}}, c_k + \frac{\epsilon}{2^{k+1}}\right).
 ```
 
 Assim, $C \subseteq \bigcup_{k \in \bN} I_k$ e $\sum_{k \in \bN} l(I_k) = \sum_{k \in \bN} \frac{\epsilon}{2^k} = \epsilon \implies m^*(C) \le \epsilon$. Como vale para todo $\epsilon > 0$, obtemos $m^*(C) = 0$.
@@ -167,7 +164,7 @@ Embora $m^*$ possua todas essas boas propriedades, ela falha em ser aditiva! Ver
 :::{definicao} 2.7 (Mensurabilidade de Lebesgue (condição de Carathéodory))
 :label: def-caratheodory
 
-Dizemos que $E \in \pset{\bR}$ é (Lebesgue) mensurável se
+Dizemos que $E \in \pset{\bR}$ é **(Lebesgue) mensurável** se
 
 ```{math}
 :enumerated: false
@@ -434,7 +431,7 @@ m^*(A) = m^*(A - y) = m^*([A - y] \cap E) + m^*([A - y] \cap E^c)
 :::{definicao} 2.8 (Medida de Lebesgue)
 :label: def-lebesgue-measure
 
-A restrição da medida exterior para os conjuntos mensuráveis é chamada de medida de Lebesgue, $m: \mcal{M} \rightarrow \xbR$, $m(E) := m^*(E)$.
+A restrição da medida exterior para os conjuntos mensuráveis é chamada de **medida de Lebesgue**, $m: \mcal{M} \rightarrow \xbR$, $m(E) \coloneq m^*(E)$.
 :::
 
 ::::{proposicao} 2.14
@@ -537,7 +534,7 @@ Tome $\mcal O = \bigcup_{k \in \bN} \mcal O_k$. Assim, $\mcal O$ é aberto, $E \
 ```{math}
 :enumerated: false
 
-\mcal O \setminus E = \mcal O \cap E^c = \left(\bigcup_k \mcal O_k\right) \cap \left(\bigcup_j E_j\right)^C = \left(\bigcup_k \mcal O_k\right) \cap \left(\bigcap_j E_j^c\right) \subseteq \bigcup_k (\mcal O_k \cap E_k^c) = \bigcup_k (\mcal O_k \setminus E_k).
+\mcal O \setminus E = \mcal O \cap E^c = \left(\bigcup_k \mcal O_k\right) \cap \left(\bigcup_j E_j\right)^c = \left(\bigcup_k \mcal O_k\right) \cap \left(\bigcap_j E_j^c\right) \subseteq \bigcup_k (\mcal O_k \cap E_k^c) = \bigcup_k (\mcal O_k \setminus E_k).
 ```
 
 Portanto,

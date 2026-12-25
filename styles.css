@@ -1,4 +1,49 @@
 /*
+ * The theme's default text/spacing sizes (all rem-based) read as too large on
+ * a phone — comfortable reading there means the more compact, "zoomed out"
+ * density, not the full desktop scale. Shrink the root font-size on narrow
+ * viewports so every rem-based size (text, padding, gaps) scales down
+ * together, instead of the user having to pinch-zoom out manually each time.
+ */
+@media (width < 480px) {
+  html {
+    font-size: 85%;
+  }
+}
+
+/*
+ * Extra visual emphasis for a particularly important result, via the
+ * `:destaque:` option on {definicao}/{proposicao}/{lema}/{teorema}/{corolario}
+ * (plugins/proofs.mjs). A thicker, glowing border on top of the kind's normal
+ * color, so it still reads as that kind but clearly stands out from the rest.
+ */
+.myst-admonition.destaque {
+  border-left-width: 6px;
+  box-shadow: 0 0 0 1px var(--myst-color-warning), 0 0 16px 1px color-mix(in srgb, var(--myst-color-warning) 55%, transparent);
+}
+
+/*
+ * Invisible anchor target for a `:label:` on a {definicao}/{proposicao}/etc.
+ * block (plugins/proofs.mjs): the book-theme's admonition renderer drops the
+ * block's own identifier/html_id, so a link to #label would never scroll
+ * anywhere without a real DOM element carrying that id. display:none can't be
+ * used since the HTML spec won't scroll to a non-rendered fragment target.
+ */
+.proof-anchor {
+  margin: 0;
+  height: 0;
+  overflow: hidden;
+  /* Compensates the sticky top nav (60px tall) so jumping to a #label
+     doesn't land the block's title underneath it. */
+  scroll-margin-top: 76px;
+}
+
+/* Smaller text in the left navigation sidebar (section/page tree). */
+.myst-primary-sidebar-nav {
+  font-size: 0.85em;
+}
+
+/*
  * Color palette matching the PyLops documentation (Shibuya Sphinx theme,
  * accent_color = "teal"): a neutral dark slate background with a teal
  * accent/link color, instead of a custom brand palette.
@@ -80,6 +125,34 @@
 }
 
 /*
+ * At the "lg" tier (1024-1279px): widen the body text column (8-16ch instead
+ * of the default 8-10ch) and narrow — but keep visible — the right-hand
+ * CONTENTS (page outline) column (4-8rem instead of the default 5-13rem).
+ */
+@media (1024px <= width < 1280px) {
+  .article-grid,
+  .lg\:article-grid {
+    grid-template-columns:
+      [screen-start] .25rem
+      [screen-inset-start page-start] 1rem
+      [page-inset-start body-outset-start] 1fr
+      [body-start gutter-left-start] 1rem
+      [body-inset-start] minmax(8ch, 16ch)
+      [middle-start] minmax(8ch, 16ch)
+      [gutter-left-end] minmax(8ch, 16ch) minmax(8ch, 16ch)
+      [gutter-right-start] minmax(8ch, 16ch)
+      [middle-end] minmax(8ch, 16ch)
+      [body-inset-end] 1rem
+      [body-end gutter-right-end] 3rem
+      [body-outset-end] minmax(4rem, 8rem)
+      [page-inset-end] 3rem
+      [page-end] 1fr
+      [screen-inset-end] .25rem
+      [screen-end];
+  }
+}
+
+/*
  * Avoid "orphan" line breaks — a lone trailing period (or other short
  * punctuation) left by itself on its own line after an inline math
  * expression, which shows up at certain widths/zoom levels. `text-wrap:
@@ -100,9 +173,34 @@
  * each formula as one atomic unit: it can't break internally, so if it
  * doesn't fit the remaining space on the current line it moves whole to the
  * next line instead of splitting in half.
+ *
+ * Only do this from the tablet/desktop breakpoint up: on a narrow mobile
+ * viewport an inline formula has no scrollable container of its own (unlike
+ * .katex-display below), so a formula wider than the screen would force the
+ * whole page wider than the viewport — mobile browsers respond by auto-zooming
+ * out to fit it, which is the real bug this was causing. Below that width,
+ * fall back to the browser's normal wrapping instead.
  */
-.katex {
-  white-space: nowrap;
+@media (width >= 768px) {
+  .katex {
+    white-space: nowrap;
+  }
+}
+
+/*
+ * A long block/display equation (wrapped by KaTeX in .katex-display) can be
+ * wider than a narrow (mobile) viewport. Without this, the nowrap rule above
+ * makes it overflow the whole page horizontally — the page itself gains a
+ * scrollbar, and every other block on the page (admonitions included, sized
+ * to the normal viewport width) then looks like it stops short of the true,
+ * now-wider edge of the line. Scope the overflow to the formula itself
+ * instead: it gets its own small horizontal scrollbar, the rest of the page
+ * layout is unaffected.
+ */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
 }
 
 /* Numbered lists wrapped in a `roman-list` div use lower-roman markers (i, ii, iii, …). */

@@ -1,9 +1,6 @@
 ---
 title: Construção dos Espaços Lᵖ
 short_title: Espaços Lᵖ
-downloads:
-  - id: page-espacos-lp-pdf
-    title: Baixar PDF desta página
 ---
 
 ## Construção dos Espaços $L^p$
@@ -19,7 +16,7 @@ Seja $(X, \mathcal{F}, \mu)$ um espaço de medida. Defina $N: L(X, \mathcal{F}, 
 ```{math}
 :enumerated: false
 
-N(f) := \int |f| \, d\mu.
+N(f) \coloneq \int |f| \, d\mu.
 ```
 
 Note que $N$ está bem definido, pois como $f$ é integrável, então $|f| \in L(X, \mcal F)$,
@@ -266,7 +263,7 @@ Seja $f \in L^p(X, \mu)$ não-nula, com $1 < p < +\infty$. Definimos a função 
 ```{math}
 :enumerated: false
 
-f^* := \|f\|_p^{1-p} \text{sgn}(f) |f|^{p-1},
+f^* \coloneq \|f\|_p^{1-p} \text{sgn}(f) |f|^{p-1},
 ```
 
 onde

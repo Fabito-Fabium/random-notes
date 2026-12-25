@@ -8,122 +8,6 @@ project:
     - plugins/proofs.mjs
   bibliography:
     - references.bib
-  # PDF of the whole book; build with `myst build --pdf`.
-  # List each page here too: level 0 = chapter, 1 = section, 2 = subsection.
-  # The bibliography is added automatically at the end.
-  exports:
-    - id: book-pdf
-      format: pdf
-      template: latex-templates/plain_latex_book
-      output: exports/course-notes.pdf
-      articles:
-        - file: content/measure_integration/index.md
-          level: 0
-        - file: content/measure_integration/overview_grupo1.md
-          level: 1
-        - file: content/measure_integration/01_sigma_algebras.md
-          level: 2
-        - file: content/measure_integration/02_reta_estendida.md
-          level: 2
-        - file: content/measure_integration/overview_grupo2.md
-          level: 1
-        - file: content/measure_integration/03_medidas.md
-          level: 2
-        - file: content/measure_integration/04_medida_lebesgue.md
-          level: 2
-        - file: content/measure_integration/overview_grupo3.md
-          level: 1
-        - file: content/measure_integration/05_integracao.md
-          level: 2
-        - file: content/measure_integration/06_funcoes_integraveis.md
-          level: 2
-        - file: content/measure_integration/07_aplicacoes_convergencia_dominada.md
-          level: 2
-        - file: content/measure_integration/overview_grupo4.md
-          level: 1
-        - file: content/measure_integration/08_espacos_lp.md
-          level: 2
-    # PDFs individuais por página (sem capa/sumário de livro) — usam o template
-    # "plain_latex" (só um bloco de título compacto, sem capa nem \tableofcontents).
-    # Combinar 2+ de nossos arquivos reais num único export de PDF está disparando
-    # um bug de explosão de páginas no exportador LaTeX do MyST, então cada página
-    # vira seu próprio PDF em vez de um PDF por seção.
-    - id: page-overview-grupo1-pdf
-      format: pdf
-      template: latex-templates/plain_latex
-      output: exports/pages/overview-grupo1.pdf
-      articles:
-        - file: content/measure_integration/overview_grupo1.md
-    - id: page-sigma-algebras-pdf
-      format: pdf
-      template: latex-templates/plain_latex
-      output: exports/pages/01-sigma-algebras.pdf
-      articles:
-        - file: content/measure_integration/01_sigma_algebras.md
-    - id: page-reta-estendida-pdf
-      format: pdf
-      template: latex-templates/plain_latex
-      output: exports/pages/02-reta-estendida.pdf
-      articles:
-        - file: content/measure_integration/02_reta_estendida.md
-    - id: page-overview-grupo2-pdf
-      format: pdf
-      template: latex-templates/plain_latex
-      output: exports/pages/overview-grupo2.pdf
-      articles:
-        - file: content/measure_integration/overview_grupo2.md
-    - id: page-medidas-pdf
-      format: pdf
-      template: latex-templates/plain_latex
-      output: exports/pages/03-medidas.pdf
-      articles:
-        - file: content/measure_integration/03_medidas.md
-    - id: page-medida-lebesgue-pdf
-      format: pdf
-      template: latex-templates/plain_latex
-      output: exports/pages/04-medida-lebesgue.pdf
-      articles:
-        - file: content/measure_integration/04_medida_lebesgue.md
-    - id: page-overview-grupo3-pdf
-      format: pdf
-      template: latex-templates/plain_latex
-      output: exports/pages/overview-grupo3.pdf
-      articles:
-        - file: content/measure_integration/overview_grupo3.md
-    - id: page-integracao-pdf
-      format: pdf
-      template: latex-templates/plain_latex
-      output: exports/pages/05-integracao.pdf
-      articles:
-        - file: content/measure_integration/05_integracao.md
-    - id: page-funcoes-integraveis-pdf
-      format: pdf
-      template: latex-templates/plain_latex
-      output: exports/pages/06-funcoes-integraveis.pdf
-      articles:
-        - file: content/measure_integration/06_funcoes_integraveis.md
-    - id: page-aplicacoes-convergencia-dominada-pdf
-      format: pdf
-      template: latex-templates/plain_latex
-      output: exports/pages/07-aplicacoes-convergencia-dominada.pdf
-      articles:
-        - file: content/measure_integration/07_aplicacoes_convergencia_dominada.md
-    - id: page-overview-grupo4-pdf
-      format: pdf
-      template: latex-templates/plain_latex
-      output: exports/pages/overview-grupo4.pdf
-      articles:
-        - file: content/measure_integration/overview_grupo4.md
-    - id: page-espacos-lp-pdf
-      format: pdf
-      template: latex-templates/plain_latex
-      output: exports/pages/08-espacos-lp.pdf
-      articles:
-        - file: content/measure_integration/08_espacos_lp.md
-  # Adds a "Download" button with the PDF to every page of the site
-  downloads:
-    - id: book-pdf
-      title: Baixar PDF (livro completo)
   # Shared LaTeX macros, usable in every page: $\R$, $\N$, $\norm{x}$
   math:
     '\R': '\mathbb{R}'
@@ -187,32 +71,43 @@ project:
       template: 'Demonstração'
   toc:
     - file: index.md
-    - file: content/measure_integration/index.md
-      title: Medida e Integração
+    - title: Pura
       children:
-        - file: content/measure_integration/overview_grupo1.md
-          title: σ-álgebras, Funções Mensuráveis e a Reta Estendida
+        - file: content/measure_integration/index.md
+          title: Medida e Integração
           children:
-            - file: content/measure_integration/01_sigma_algebras.md
-            - file: content/measure_integration/02_reta_estendida.md
-        - file: content/measure_integration/overview_grupo2.md
-          title: Medidas e a Medida de Lebesgue
-          children:
-            - file: content/measure_integration/03_medidas.md
-            - file: content/measure_integration/04_medida_lebesgue.md
-        - file: content/measure_integration/overview_grupo3.md
-          title: Integração em Espaços de Medida
-          children:
-            - file: content/measure_integration/05_integracao.md
-            - file: content/measure_integration/06_funcoes_integraveis.md
-            - file: content/measure_integration/07_aplicacoes_convergencia_dominada.md
-        - file: content/measure_integration/overview_grupo4.md
-          title: Espaços Lᵖ
-          children:
-            - file: content/measure_integration/08_espacos_lp.md
-    - title: Referências
+            - file: content/measure_integration/01_sigma_algebras_reta_estendida/index.md
+              title: σ-álgebras, Funções Mensuráveis e a Reta Estendida
+              children:
+                - file: content/measure_integration/01_sigma_algebras_reta_estendida/01_sigma_algebras.md
+                - file: content/measure_integration/01_sigma_algebras_reta_estendida/02_reta_estendida.md
+            - file: content/measure_integration/02_medidas_lebesgue/index.md
+              title: Medidas e a Medida de Lebesgue
+              children:
+                - file: content/measure_integration/02_medidas_lebesgue/03_medidas.md
+                - file: content/measure_integration/02_medidas_lebesgue/04_medida_lebesgue.md
+            - file: content/measure_integration/03_integracao/index.md
+              title: Integração em Espaços de Medida
+              children:
+                - file: content/measure_integration/03_integracao/05_integracao.md
+                - file: content/measure_integration/03_integracao/06_funcoes_integraveis.md
+                - file: content/measure_integration/03_integracao/07_aplicacoes_convergencia_dominada.md
+            - file: content/measure_integration/04_espacos_lp/index.md
+              title: Espaços Lᵖ
+              children:
+                - file: content/measure_integration/04_espacos_lp/08_espacos_lp.md
+            - file: content/measure_integration/resultados_importantes.md
+              title: Resultados Importantes
+        - file: content/functional_analysis/index.md
+          title: Análise Funcional
+    - title: Aplicada
       children:
-        - file: bibliography.md
+        - file: content/probability_theory/index.md
+          title: Teoria da Probabilidade
+          children:
+            - file: content/probability_theory/01_preliminares.md
+    - file: bibliography.md
+      title: Referências
 site:
   template: book-theme
   options:
